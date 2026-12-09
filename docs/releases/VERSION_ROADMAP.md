@@ -1,38 +1,21 @@
-# ShipProof — Version & Specification Roadmap (`v0.0.1` – `v1.0.0`)
+# ShipProof â€” Version & Specification Roadmap (`v0.0.1` â€“ `v1.0.0`)
 
-**Version:** 0.0.1 (Stage 01)  
-**Status:** **Proposed** (Reconciled for Specification-Driven Development)  
+**Version:** 0.0.1 (`SPEC-000` Reconciled)
 **Last Updated:** 2026-12-09
+**Full 70-Spec Register:** [`SPECIFICATION_REGISTER.md`](./SPECIFICATION_REGISTER.md)
 
 ---
 
-## 1. Immediate Specification-Driven Development (SDD) Sequence
-
-Before any application or infrastructure code is written, ShipProof follows this mandatory specification sequence:
-
-1. **Merge Stage 01 Research (`docs/001-product-research`):** Complete final review and merge initial research & governance.
-2. **`SPEC-000`:** Project Constitution and Engineering Governance.
-3. **`SPEC-001`:** Formalize existing product research and requirements.
-4. **`SPEC-002`:** System Architecture (validates proposed ADRs 001–005, PostgreSQL tenancy, Valkey/Redis, S3 storage, and AI Gateway).
-5. **`SPEC-003`:** Monorepo Foundation (Turborepo + pnpm + workspace layout).
-6. **`SPEC-004`:** Local Docker Infrastructure (PostgreSQL, Valkey, SeaweedFS/RustFS).
-7. **`SPEC-005`:** CI and Quality Gates (GitHub Actions, Ruff, mypy, Pytest, Vitest, file-size ceiling, link checks).
-8. **Approved Specification Roadmap (`SPEC-006`+):** Reconciles all 69 implementation stages across `v0.1.0`–`v1.0.0` (each module governed by a spec before implementation).
-
----
-
-## 2. Version Milestones (`v0.0.1` – `v1.0.0`)
-
-| Version | Milestone Name | Key Deliverables (Preserving All 30 Capabilities) |
-| :--- | :--- | :--- |
-| **`v0.0.1`** | Stage 01: Research & Governance | Product docs, 50+ competitor & 20 OSS research, proposed ADRs, architecture, security/privacy, `AGENTS.md`, 14 reusable skills. |
-| **`v0.1.0`** | Platform Core & Tenancy (`SPEC-000`–`SPEC-005` + Core Modules) | Constitution, System Architecture, Monorepo scaffold, Docker Compose, CI gates, PostgreSQL `platform` + `tenant_<id>` engine, Clerk auth + RBAC, private S3 storage, Application Registry. |
-| **`v0.2.0`** | Discovery, Trust Map & Requirements | GitHub App/repo profiling, React Flow Application Trust Map, Assurance Graph v1, Requirement Extraction, Missing Feature Detection, Promise-to-Product v1. |
-| **`v0.3.0`** | MVP Assurance & Passport Release | Defensive security (`pip-audit`/static/ASVS), Code Quality, Automated Playwright QA, Guided Manual QA, Unified Findings, AI Explanations, Release-Readiness Gate, Trust Evidence Passport v1. |
-| **`v0.4.0`** | Pilot 1: Digital Twin & Impact Intel | Behavioral Digital Twin, Modular Test Packs, Change Impact Intelligence, Independent Regression Verification. |
-| **`v0.5.0`** | Pilot 2: Client Acceptance & Web Quality | Client Acceptance Workspace, Software Ownership & Handover, `axe-core` Accessibility, `Lighthouse` Performance. |
-| **`v0.6.0`** | Beta 1: Safe Fix Sandbox & Monitoring | Controlled Safe Fix Sandbox (human-approved PRs), Continuous Application Monitoring. |
-| **`v0.7.0`** | Beta 2: AI Governance & Compliance | AI Governance & Accountability, AI Application Evaluation, Privacy & Compliance Evidence (ASVS/GDPR). |
-| **`v0.8.0`** | Beta 3: Billing & Enterprise Controls | Subscription & Billing, Usage Metering, Enterprise SSO/SCIM, Platform Admin Console. |
-| **`v0.9.0`** | Pre-GA: Cost Intelligence & Hardening | Application Cost Intelligence, Full SOC 2 / ISO 27001 mapping, load testing & external security review. |
-| **`v1.0.0`** | General Availability (GA) | Production SLA readiness, full enterprise isolation tier, verified GA release. |
+| Version | Milestone Name | Specification IDs | Key Deliverables |
+| :--- | :--- | :--- | :--- |
+| **`v0.0.1`** | Stage 01: Research (Merged) | Historical (`93d7e16`) | 51 competitors, 20 OSS refs, 5 proposed ADRs, initial governance. |
+| **`v0.1.0`** | Governance, Architecture & Platform Core | `SPEC-000` â€“ `SPEC-015` | Constitution, Formal PRD, System Architecture, Monorepo, Docker, CI, DB, Tenancy, Auth, RBAC, S3, Accounts, Workspaces, Public Web, Dashboard, Workers. |
+| **`v0.2.0`** | Discovery, Trust Map & Requirements | `SPEC-016` â€“ `SPEC-025` | GitHub, Discovery, Trust Map, Assurance Graph, AI Gateway, Requirements Intelligence, Missing Feature Detection, Promise-to-Product, Reporting, Notifications. |
+| **`v0.3.0`** | MVP Assurance, Basic Retest & Passport | `SPEC-026` â€“ `SPEC-035` | Defensive Security, Deps/Licenses, Code Quality, Functional & Manual QA, Unified Findings, AI Guidance, Basic Independent Retest, Release Gate, Passport v1, Staging. |
+| **`v0.4.0`** | Pilot 1: Digital Twin & Impact Intel | `SPEC-036` â€“ `SPEC-039` | Digital Twin v2, Modular Test Packs, Change Intelligence, Independent Regression Verification. |
+| **`v0.5.0`** | Pilot 2: Client Acceptance & Experience | `SPEC-040` â€“ `SPEC-046` | Signed Passport v2, Client Acceptance, Handover, Accessibility (`axe-core`), Performance (`Lighthouse`), CI/CD Release Gates, Pilot Hardening. |
+| **`v0.6.0`** | Beta 1: Safe Fix Sandbox & Monitoring | `SPEC-047` â€“ `SPEC-049` | Controlled Safe Fix Sandbox, Regression Auto-Verify, Continuous Monitoring. |
+| **`v0.7.0`** | Beta 2: AI Governance & Compliance | `SPEC-050` â€“ `SPEC-054` | AI Governance, AI Evaluation, Privacy Readiness, Compliance (ASVS/GDPR), Integrations Hub. |
+| **`v0.8.0`** | Beta 3: Billing, Admin & Enterprise | `SPEC-055` â€“ `SPEC-059` | Advanced Reporting, Billing, Usage Metering, Platform Admin, SSO/SCIM. |
+| **`v0.9.0`** | Pre-GA: Cost, Scale & Hardening | `SPEC-060` â€“ `SPEC-067` | Cost Intelligence, SOC2/ISO Evidence, Dedicated-DB Isolation, Custom Policy, Residency, Backup/DR, Scale Benchmarks, External Security Review. |
+| **`v1.0.0`** | General Availability (GA) | `SPEC-068` â€“ `SPEC-069` | Production Deployment, GA Docs & Runbooks, `v1.0.0` Commercial Launch. |

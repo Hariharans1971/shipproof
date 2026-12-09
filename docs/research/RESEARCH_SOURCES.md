@@ -95,6 +95,12 @@
 - **Kilo Code Rules:** `https://kilo.ai/docs`
 - **OpenCode Docs:** `https://opencode.ai/docs`
 - **Antigravity Customizations:** `https://antigravity.google`
+- **GitHub Spec Kit (`v1.4.9`, MIT):** `https://github.com/github/spec-kit`, `https://github.com/github/spec-kit/releases`, `https://github.github.com/spec-kit/integrations/agy.html`, `https://github.com/github/spec-kit/blob/main/docs/integrations/index.md`
+- **Fission-AI OpenSpec (MIT):** `https://github.com/Fission-AI/OpenSpec`, `https://openspec.dev`
+- **NIST SSDF (SP 800-218 v1.1):** `https://csrc.nist.gov/pubs/sp/800/218/final`
+- **OWASP ASVS:** `https://owasp.org/www-project-application-security-verification-standard/`
+- **Conventional Commits `1.0.0`:** `https://www.conventionalcommits.org/en/v1.0.0/`
+- **Semantic Versioning `2.0.0`:** `https://semver.org/spec/v2.0.0.html`
 - **OpenRouter Privacy/ZDR:** `https://openrouter.ai/docs`
 - **OpenAI API Data Policy:** `https://openai.com/policies`
 - **Anthropic Commercial Privacy:** `https://www.anthropic.com/legal/privacy`

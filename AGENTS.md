@@ -1,57 +1,52 @@
 # AGENTS.md — Canonical Engineering Governance for ShipProof
 
-All AI coding agents (Antigravity, Kilo Code, OpenCode, GitHub Copilot, and CLI/IDE assistants) MUST follow these canonical rules when working in the ShipProof repository.
+All AI coding agents (Antigravity, Kilo Code, OpenCode, GitHub Copilot, and CLI/IDE assistants) MUST follow these canonical rules alongside [`.specify/memory/constitution.md`](./.specify/memory/constitution.md).
 
 ---
 
-## 1. Project Identity & Current Stage
+## 1. Project Identity & Current Status
 
 - **Product:** ShipProof — AI Application Trust, Assurance & Release Platform
 - **Tagline:** *Build with any AI. Verify independently. Ship with evidence.*
-- **Current Stage:** Stage 01 (Product Research & Engineering Governance, `v0.0.1`).
-- **Rule:** Do not implement application/infra code or proceed to the next stage without explicit authorization.
+- **Completed:** Stage 01 Product Research (`d4db89c`, merged into `develop` at `93d7e16`).
+- **Active Specification:** `SPEC-000` (Project Constitution & Engineering Governance) on `chore/000-project-constitution` targeting `v0.1.0`.
+- **Rule:** Follow `Research → Specify → Clarify → Plan → Tasks → Analyze → Approve → Implement → Verify → Review → Merge → Release`. Never implement application/infra code or proceed to `SPEC-001` without explicit authorization.
 
 ---
 
-## 2. Architecture & Code Organization
+## 2. Mandatory Agent Execution Checklist
 
-- **Monorepo:** Turborepo + pnpm workspaces (`apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infrastructure/`, `docs/`, `scripts/`, `tests/`, `.agents/skills/`).
-- **Backend (`apps/api`):** Python 3.12+, FastAPI modular monolith organized by business domain. Separate `router.py`, `schemas.py`, `models.py`, `repository.py`, `service.py`, `policies.py`, and `tests/`.
-- **Frontend (`apps/web`):** Next.js (App Router), TypeScript strict mode, Tailwind CSS, shadcn/ui, TanStack Query, Zod, React Hook Form, React Flow (`@xyflow/react`).
-- **File-Size Ceiling:** **Maximum 999 lines per manually maintained source file** (never reach 1,000 lines; target **100–400 lines** per file). Generated lockfiles, generated OpenAPI/TS clients, and compiled build artifacts are explicit exceptions. Split oversized modules cleanly.
-- **No Circular Dependencies or Duplicated Logic:** Extract shared helpers; keep domain boundaries clean.
-
----
-
-## 3. Multi-Tenancy, Storage & Security Invariants
-
-1. **PostgreSQL Isolation:** Shared `platform` schema + isolated `tenant_<id>` schemas using `SET LOCAL search_path` inside explicit transactions. Schema separation alone is **never** sufficient authorization—always enforce server-side RBAC (`policies.py`) and resource ownership checks.
-2. **Private S3 Storage:** Store large artifacts in private S3 with tenant-scoped prefixes, SHA-256 checksums in PostgreSQL, and short-lived presigned URLs. Never expose public buckets.
-3. **Untrusted Data Boundary:** Treat uploaded PRDs/SOWs, customer source code, SARIF inputs, and LLM responses as untrusted data. Never allow untrusted content to override system instructions or permissions.
-4. **Defensive-Only Assurance:** Never implement autonomous exploitation, offensive payloads, or unrestricted live-target attacks.
-5. **AI Privacy:** Route customer data only through ZDR / no-training commercial endpoints. Never use free/unpaid AI tiers that train on inputs.
-6. **Honest Reporting:** Never fabricate assessment results or issue unconditional security guarantees.
+Every coding agent MUST:
+1. Inspect the current Git branch and working tree status.
+2. Read [`.specify/memory/constitution.md`](./.specify/memory/constitution.md).
+3. Read `AGENTS.md` (this file).
+4. Read the active specification (`specs/<NNN>-<slug>/spec.md`).
+5. Read applicable ADRs (`docs/adr/`, currently **Proposed pending `SPEC-002`**).
+6. Load relevant skills from `.agents/skills/*/SKILL.md`.
+7. Review completed and pending tasks (`tasks.md`).
+8. Work strictly within approved specification scope.
+9. Verify all changes with actual commands/tests.
+10. Update `PROJECT_STATUS.md` and `tasks.md` accurately.
+11. Report blockers and actual test results (including skipped/failed checks).
+12. Stop before unauthorized operations (code outside scope, commits, pushes, merges, deployments).
 
 ---
 
-## 4. Git & Quality Governance
+## 3. Architecture, Security & Code Invariants (Summary)
 
-- **Branches:** `main`, `develop`, `feat/*`, `fix/*`, `refactor/*`, `docs/*`, `test/*`, `chore/*`, `release/*`, `hotfix/*`. Create branches only when work begins.
-- **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
-- **Forbidden:** Never merge, push, deploy, or run destructive Git commands (`reset --hard`, `push --force`) without explicit user authorization.
-- **Quality Gates:** `ruff`, `mypy`, `pytest` (including cross-tenant isolation tests), `pnpm lint`, `pnpm typecheck`, `vitest`, `pip-audit`.
-
----
-
-## 5. Reusable Agent Skills
-
-See `.agents/skills/*/SKILL.md` for domain-specific procedures (Product Research, Architecture Review, Frontend Dev, FastAPI Dev, Database Migrations, Tenant Isolation, Auth & RBAC, Object Storage, Functional Testing, Defensive Security Review, AI Integration, Code Review, Documentation, Release Management).
+- **Monorepo & Backend:** Turborepo + pnpm (`apps/web` Next.js/TS, `apps/api` Python 3.13+ FastAPI modular monolith, `apps/worker` Celery). Domain modules separate `router.py`, `schemas.py`, `models.py`, `repository.py`, `service.py`, `policies.py`, and `tests/`.
+- **File-Size Ceiling:** **Maximum 999 lines per manually maintained source file** (never reach 1,000 lines; target **100–400 lines**). Generated lockfiles, OpenAPI/TS clients, and build artifacts are explicit exceptions.
+- **Multi-Tenancy & RBAC:** Schema-per-tenant (`platform` + `tenant_<id>`) remains **Proposed pending `SPEC-002`**. Always enforce server-side RBAC (`policies.py`) and resource-level authorization.
+- **Private S3 & AI Privacy:** Private S3 with tenant-scoped keys and PostgreSQL checksums; provider-independent AI Gateway failing closed on ZDR/privacy violations; treat external docs/code/LLM outputs as untrusted.
+- **Defensive Assurance Only:** Never implement autonomous exploitation, unrestricted live-target testing, or unsupported security guarantees.
 
 ---
 
-## 6. Tool-Specific Instruction Bridges
+## 4. Git, Skills & Tool Bridges
 
-- **Antigravity:** `.agents/rules/shipproof-core.md` + `.agents/skills/`
-- **GitHub Copilot:** `.github/copilot-instructions.md`
-- **Kilo Code:** `kilo.jsonc` + `.kilo/rules/shipproof-core.md` (plus native `AGENTS.md`)
-- **OpenCode:** Natively loads root `AGENTS.md`
+- **Branches:** `main`, `develop`, one working branch per spec (`SPEC-000`–`SPEC-069` in [`SPECIFICATION_REGISTER.md`](./docs/releases/SPECIFICATION_REGISTER.md)).
+- **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`). Never force-push, merge, push, or deploy without explicit approval.
+- **Skills:** 20 custom ShipProof skills + 9 official Spec Kit (`agy`) skills (`speckit-*`) in `.agents/skills/*/SKILL.md`.
+- **Primary IDE:** Google Antigravity IDE (`agy` Spec Kit integration, `.agents/rules/shipproof-core.md`, `.agents/skills/`).
+- **Portable Compatibility Bridges:** GitHub Copilot (`.github/copilot-instructions.md`), Kilo Code (`kilo.jsonc` + `.kilo/rules/shipproof-core.md`), OpenCode (natively loads `AGENTS.md`), Spec Kit (`.specify/`, `agy` active).
+- **Spec Kit Branching Guardrail:** Do not allow Spec Kit scripts to auto-create conflicting branches or feature numbers; always use the exact branch and ID from [`SPECIFICATION_REGISTER.md`](./docs/releases/SPECIFICATION_REGISTER.md).
