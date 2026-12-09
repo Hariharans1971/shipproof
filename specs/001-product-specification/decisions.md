@@ -1,0 +1,12 @@
+# SPEC-001: Product Decisions & Working Assumptions
+
+1. **5-Tier Commercial Model (Hypothesis):** `Free`, `Individual Pro`, `Agency`, `Business`, `Enterprise`. Prices remain unfinalized hypotheses; payment provider selection is deferred to `SPEC-056` (removed premature `Stripe` reference from `MVP_SCOPE.md`).
+2. **Client Reviewer Guest Access:** `Client Reviewer` accounts do not consume paid developer seats; access is project-scoped, quota-limited, expirable, revocable, and audit-logged.
+3. **Initial Pilot Segment:** Focused **Software Agency** pilot (`v0.4.0`–`v0.5.0`) prioritized over simultaneous broad enterprise/B2C rollout, while keeping MVP (`v0.1.0`–`v0.3.0`) usable by solo founders and developers.
+4. **MVP Independent Retesting:** Basic independent retesting (`SPEC-033`) is mandatory in MVP (`v0.3.0`); AI-generated fix claims never count as verification proof.
+5. **Roadmap & Architecture Preservation:** All 70 specifications (`SPEC-000`–`SPEC-069`) and branches in `SPECIFICATION_REGISTER.md` are preserved; all 5 architecture ADRs (`ADR-001`–`ADR-005`) remain `Proposed` pending `SPEC-002`.
+6. **Spec Kit `.ps1` LF Override:** Added `.specify/scripts/powershell/*.ps1 text eol=lf` to `.gitattributes` so `specify integration status` reports `OK` without altering manifest hashes.
+7. **Feature-Level Granularity (Phase C):** Expanded `SPEC-001-FR-001`–`035` with `FR-036`–`122` (`122/122` features) and `145` acceptance criteria (`122` feature + `23` core/cross-cutting) while preserving all existing identifiers.
+8. **Documented Research Limitation (`FIND-012`, Human Accepted `2026-12-09`):** `COMPETITOR_MATRIX.md` §§1–6 (51 Stage 01 entries) rely on the header research date (`2026-12-09`) and `RESEARCH_SOURCES.md` rather than Section 7's per-row confidence column. Competitor URLs were not fetched live during Phase C; capability claims are not represented as independently verified from live URL inspection. Explicitly accepted by human approval on `2026-12-09`.
+9. **Human Approval Gate (`2026-12-09`):** `SPEC-001` explicitly approved by human reviewer on `2026-12-09` (`Verified and Approved for Merge` into `develop`). Target `v0.1.0` remains unreleased; `SPEC-001` is not yet merged into `develop`.
+10. **Branch Governance Incident (`PR #2`):** GitHub PR #2 was accidentally merged into `main` as commit `2348be8` instead of `develop`. Recorded as a branch governance incident requiring human-authorized remediation; no automated revert/force-push performed.

@@ -1,6 +1,6 @@
 # SPEC-000: Verification Evidence
 
-- **Verification Status:** `Verified and Approved for Merge`
+- **Verification Status:** `Merged` (`fe0206b` into `develop`, PR #1; `v0.1.0` not yet released)
 - **Verification Date:** `2026-12-09`
 - **Constitution Ratification:** `v1.0.0` ratified by human approval (`2026-12-09`)
 

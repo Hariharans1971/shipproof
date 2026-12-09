@@ -1,7 +1,9 @@
 # ShipProof — Customer Personas
 
-**Version:** 0.0.1 (Stage 01)  
+**Version:** 0.0.1 (`SPEC-001` Reconciled)
 **Last Updated:** 2026-12-09
+
+> **Canonical 17-Persona Inventory:** For the full 17-persona specification (`B2C-01`–`B2C-06` and `B2B-01`–`B2B-11`) and 11 conceptual roles, see [`specs/001-product-specification/product/user-roles-and-personas.md`](../../specs/001-product-specification/product/user-roles-and-personas.md). Below are the 5 primary narrative archetypes.
 
 ---
 

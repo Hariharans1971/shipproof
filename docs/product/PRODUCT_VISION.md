@@ -57,7 +57,7 @@ Whereas Snyk/Aikido/Semgrep focus on AppSec scanning, TestSprite/Octomind focus 
 ## 5. Related Documents
 
 - [PRD.md](./PRD.md) — Product Requirements Document
-- [FEATURE_CATALOG.md](./FEATURE_CATALOG.md) — Complete 30-capability catalog & release phasing
+- [FEATURE_CATALOG.md](./FEATURE_CATALOG.md) — Complete 35-module catalog & release phasing
 - [CUSTOMER_PERSONAS.md](./CUSTOMER_PERSONAS.md) — Target customer personas
 - [MVP_SCOPE.md](./MVP_SCOPE.md) — v0.1.0–v0.3.0 MVP boundaries
 - [PRODUCT_ROADMAP.md](./PRODUCT_ROADMAP.md) — Phased roadmap from MVP to Long-Term
