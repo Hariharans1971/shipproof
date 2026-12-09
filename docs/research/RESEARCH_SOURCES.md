@@ -60,6 +60,18 @@
 - **PagerDuty:** `https://www.pagerduty.com`
 - **Valkey:** `https://valkey.io`
 - **SeaweedFS / RustFS / Garage:** `https://github.com/seaweedfs/seaweedfs`, `https://github.com/rustfs/rustfs`, `https://garagehq.deuxfleurs.fr`
+- **Qualys TotalAppSec:** `https://www.qualys.com/apps/totalappsec/`
+- **DeepSource:** `https://deepsource.com`
+- **GitHub Copilot Code Review:** `https://docs.github.com/en/copilot`
+- **Bugster:** `https://www.bugster.dev`
+- **LambdaTest:** `https://www.lambdatest.com`
+- **Testim:** `https://www.tricentis.com/products/automate-continuous-testing-testim`
+- **mabl:** `https://www.mabl.com`
+- **Better Stack:** `https://betterstack.com`
+- **LaunchDarkly:** `https://launchdarkly.com`
+- **OneTrust:** `https://www.onetrust.com`
+- **Helicone:** `https://www.helicone.ai`
+- **Fiddler AI:** `https://www.fiddler.ai`
 
 ---
 

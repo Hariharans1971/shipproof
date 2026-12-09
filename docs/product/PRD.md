@@ -8,7 +8,7 @@
 
 ## 1. Purpose & Scope
 
-This PRD defines the functional, non-functional, security, and operational requirements for **ShipProof**, an AI Application Trust, Assurance & Release Platform. It translates the [Product Vision](./PRODUCT_VISION.md) and the 30 core capabilities in the [Feature Catalog](./FEATURE_CATALOG.md) into concrete product requirements across MVP, Pilot, Beta, and Long-Term phases.
+This PRD summarizes the functional, non-functional, security, and operational requirements for **ShipProof**, an AI Application Trust, Assurance & Release Platform. The canonical, detailed requirements (`SPEC-001-FR-001`–`122`, `SPEC-001-NFR-001`–`016`, `BR-001`–`035`, and 145 acceptance criteria across all 35 modules) live in [`specs/001-product-specification/spec.md`](../../specs/001-product-specification/spec.md) and [`FEATURE_CATALOG.md`](./FEATURE_CATALOG.md).
 
 ---
 
@@ -19,7 +19,7 @@ This PRD defines the functional, non-functional, security, and operational requi
 | **Fast Application Onboarding** | Time from repo/URL connection to initial Trust Map | < 5 minutes for standard web/API repos |
 | **Promise-to-Product Clarity** | % of extracted requirements mapped to code/test evidence | ≥ 80% automated mapping accuracy with human review |
 | **Unified Triage Efficiency** | Reduction in duplicate/noisy findings across tools | ≥ 50% deduplication into Unified Findings |
-| **Release Confidence** | Deterministic Release-Readiness Gate pass/fail clarity | 100% of release decisions backed by signed evidence |
+| **Release Confidence** | Deterministic Release-Readiness Gate pass/fail clarity | 100% of release decisions backed by checksummed (v1) / signed (v2) evidence |
 | **Tenant & Data Isolation** | Cross-tenant data leakage incidents | 0 (enforced by schema + app-layer authz + CI tests) |
 
 ---
@@ -27,8 +27,8 @@ This PRD defines the functional, non-functional, security, and operational requi
 ## 3. Core Functional Requirements
 
 ### 3.1 Workspace, Multi-Tenancy & Access Control (MVP)
-- **FR-01:** Organizations (tenants) must be provisioned with isolated PostgreSQL tenant schemas (`tenant_<id>`) and tenant-scoped private S3 object storage prefixes.
-- **FR-02:** Authentication via Clerk Bearer session tokens, verified server-side on every API request, paired with independent server-side RBAC (`Owner`, `Admin`, `Assurance Engineer`, `Developer`, `Client Reviewer`, `Auditor`).
+- **FR-01:** Organizations (tenants) must be provisioned with strict tenant isolation (proposed PostgreSQL `platform` + `tenant_<id>` schema-per-tenant per `ADR-002`, pending `SPEC-002`) and private, tenant-scoped object storage (proposed S3-compatible storage per `ADR-005`).
+- **FR-02:** Authentication via verified Bearer session tokens from an external identity provider (proposed Clerk per `ADR-003`, pending `SPEC-002`), verified server-side on every API request, paired with independent server-side RBAC across all 11 conceptual roles (`Platform Administrator`, `Tenant Owner`, `Tenant Admin`, `Project Manager`, `Developer`, `QA Engineer`, `Security Reviewer`, `Release Manager`, `Client Reviewer`, `Auditor`, `Viewer`).
 - **FR-03:** Every resource-level read/write must verify both tenant membership and resource-level permissions; schema separation alone is never sufficient.
 
 ### 3.2 Application Discovery & Architecture Profiling (MVP)
@@ -36,13 +36,13 @@ This PRD defines the functional, non-functional, security, and operational requi
 - **FR-05:** ShipProof profiles tech stack, frameworks, entrypoints, dependencies, environment variables (keys only, never values), API routes, and data models.
 
 ### 3.3 Application Trust Map, Digital Twin & Assurance Graph (MVP -> Pilot)
-- **FR-06:** Generate an interactive **Application Trust Map** (using React Flow) visualizing components, external integrations, trust boundaries, and verification coverage.
+- **FR-06:** Generate an interactive **Application Trust Map** (proposed React Flow) with an accessible table fallback visualizing components, external integrations, trust boundaries, and verification coverage.
 - **FR-07:** Construct a **Digital Twin** model representing expected vs. observed application behavior, routes, and state transitions.
 - **FR-08:** Maintain an **Application Assurance Graph** linking Requirements → Architecture Nodes → Code Modules → Test Cases → Findings → Evidence Artifacts.
 
 ### 3.4 Requirement Extraction & Promise-to-Product Verification (MVP)
 - **FR-09:** Ingest PRDs, SOWs, user stories, or Linear/GitHub issues as untrusted input documents.
-- **FR-10:** Extract structured, testable requirements and map each to implementation artifacts and verification status (`Verified`, `Partial`, `Missing`, `Contradicted`, `Unverified`).
+- **FR-10:** Extract structured, testable requirements (`Draft`/`Pending Review` until human-confirmed) and map each to implementation artifacts and the 7 canonical Promise-to-Product statuses (`Implemented and verified`, `Partially implemented`, `Missing`, `Untested`, `Inconclusive`, `Not applicable with justification`, `Evidence stale`).
 - **FR-11:** Detect **Missing and Incomplete Features** (e.g., stubbed handlers, dead UI buttons, unimplemented API contracts).
 
 ### 3.5 Defensive Security, Dependency & Code Quality Assessments (MVP)
@@ -60,8 +60,8 @@ This PRD defines the functional, non-functional, security, and operational requi
 - **FR-19 (Beta):** Stage proposed patches in a **Controlled Safe Fix Sandbox**, running **Independent Verification & Regression Testing** before presenting a diff for human approval.
 
 ### 3.8 Release Readiness, Trust Evidence Passport & Client Acceptance (MVP -> Pilot)
-- **FR-20:** Compute a **Release-Readiness Assessment** against configurable quality/security/requirement gates (`Ready`, `Conditional`, `Blocked`).
-- **FR-21:** Export a tamper-evident **Trust Evidence Passport** (PDF/JSON/signed bundle) summarizing scope, test coverage, findings, and sign-offs.
+- **FR-20:** Compute a **Release-Readiness Assessment** against configurable quality/security/requirement gates (`Ready`, `Ready with approved exceptions`, `Not ready`, `Insufficient evidence`).
+- **FR-21:** Export a tamper-evident **Evidence Passport** (checksummed JSON/PDF v1 in MVP `v0.3.0`; cryptographically signed v2 in Pilot `v0.5.0`) summarizing scope, SHA, freshness, test coverage, findings, sign-offs, and non-certification disclaimer.
 - **FR-22 (Pilot):** Provide a **Client Acceptance Workspace** and **Software Ownership & Handover** checklist for agencies, freelancers, and software buyers.
 
 ### 3.9 Accessibility, Performance, Monitoring, Cost & AI Governance (Pilot -> Long-Term)
@@ -74,7 +74,7 @@ This PRD defines the functional, non-functional, security, and operational requi
 
 ## 4. Non-Functional Requirements
 
-- **Security & Privacy:** Private S3 storage with short-lived presigned URLs, encryption at rest and in transit, zero customer source code exposure to unauthorized tenants or training-enabled LLM endpoints.
-- **Modularity & Maintainability:** Monorepo (Turborepo + pnpm), modular monolith backend (FastAPI + Python), separate Celery workers, max 1,000 lines per manual source file (target 100–400 lines).
+- **Security & Privacy:** Private, tenant-scoped object storage (proposed `ADR-005`) with short-lived presigned/authorized URLs, encryption at rest and in transit, zero customer source code exposure to unauthorized tenants or training-enabled LLM endpoints.
+- **Modularity & Maintainability:** Modular architecture with async background workers (proposed Turborepo/FastAPI/Celery per `ADR-001`, pending `SPEC-002`), max 999 lines per manual source file (target 100–400 lines).
 - **Reliability & Auditability:** Idempotent background jobs, structured OpenTelemetry tracing, immutable audit logs for auth, RBAC, findings triage, and release sign-offs.
 - **No Unconditional Guarantees:** All reports and passports must state scope, timestamp, methodology, and known limitations; ShipProof never issues unconditional security guarantees.

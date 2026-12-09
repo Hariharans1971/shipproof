@@ -16,3 +16,6 @@
 *.ps1 text eol=crlf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# Preserve upstream Spec Kit managed script checksums
+.specify/scripts/powershell/*.ps1 text eol=lf

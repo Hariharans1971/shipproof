@@ -4,7 +4,7 @@
 - **Title:** Project Constitution and Engineering Governance
 - **Target Branch:** `chore/000-project-constitution`
 - **Target Release:** `v0.1.0`
-- **Current Status:** `Verified and Approved for Merge`
+- **Current Status:** `Merged` (`fe0206b` into `develop`, PR #1; `v0.1.0` not yet released)
 
 ---
 

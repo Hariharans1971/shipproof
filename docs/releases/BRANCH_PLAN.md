@@ -17,8 +17,8 @@
 
 ## 2. Canonical Immediate Branches (`SPEC-000` â€“ `SPEC-010`)
 
-1. `chore/000-project-constitution` (`SPEC-000`, active)
-2. `docs/001-product-specification` (`SPEC-001`)
+1. `chore/000-project-constitution` (`SPEC-000`, `Merged` at `fe0206b`, PR #1)
+2. `docs/001-product-specification` (`SPEC-001`, active)
 3. `docs/002-system-architecture` (`SPEC-002`)
 4. `chore/003-monorepo-foundation` (`SPEC-003`)
 5. `chore/004-local-infrastructure` (`SPEC-004`)

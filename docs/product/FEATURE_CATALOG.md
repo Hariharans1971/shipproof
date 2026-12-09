@@ -29,7 +29,7 @@ This catalog preserves all **35 product modules** and maps each to its delivery 
 | 15 | **Controlled Safe Fix Sandbox** | **Beta** | `SPEC-047` | Isolated branch/container where candidate fixes are staged prior to human PR approval. |
 | 16 | **Independent verification** | **MVP** (Basic Retest) / **Pilotâ€“Beta** (Auto Regression) | `SPEC-033`, `SPEC-039`, `SPEC-048` | Basic independent retesting in MVP; automated targeted regression verification in Pilot/Beta. |
 | 17 | **Change intelligence** | **Pilot** | `SPEC-038` | Maps Git PR diffs to Assurance Graph nodes to predict blast radius and required tests. |
-| 18 | **Release readiness** | **MVP** | `SPEC-033` | Policy-driven `Ready` / `Conditional` / `Blocked` gate based on findings and requirement coverage. |
+| 18 | **Release readiness** | **MVP** | `SPEC-033` | Policy-driven `Ready` / `Ready with approved exceptions` / `Not ready` / `Insufficient evidence` gate. |
 | 19 | **Evidence Passport** | **MVP** (v1) / **Pilot** (Signed) | `SPEC-034`, `SPEC-040` | Portable, checksummed (and later signed) evidence dossier (PDF/JSON) with scope & disclaimers. |
 | 20 | **Client acceptance** | **Pilot** | `SPEC-041` | Scoped `Client Reviewer` portal for milestone UAT review and formal digital sign-off. |
 | 21 | **Software ownership and handover** | **Pilot** | `SPEC-042` | Handover checklist: repo access, secrets rotation, env docs, license audit, infra inventory. |

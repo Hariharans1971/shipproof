@@ -7,13 +7,13 @@
 
 ## 1. Market Landscape Synthesis
 
-The software assurance market is currently fragmented across six distinct silos:
-1. **AppSec & Supply Chain (SAST/SCA/ASPM):** Snyk, Aikido, Semgrep, Cycode, Checkmarx, Veracode, GHAS, Endor Labs, Socket.
-2. **AI Code Review & Static Quality:** CodeRabbit, Qodo, Greptile, SonarQube, Codacy.
-3. **AI & Automated QA / Visual / API Testing:** TestSprite, QA.tech, Octomind, BrowserStack, TestRail, Postman, Playwright, Applitools.
-4. **Observability, Synthetic Monitoring & Delivery:** Sentry, Datadog, New Relic, Checkly, Harness, Lighthouse.
-5. **Compliance & Requirements Traceability:** Vanta, Drata, Sprinto, Jama Connect, Linear, Productboard.
-6. **AI Application Eval & Observability:** LangSmith, Langfuse, Braintrust.
+The software assurance market (63 competitors tracked in [`COMPETITOR_MATRIX.md`](./COMPETITOR_MATRIX.md)) is currently fragmented across six primary silos plus cloud/release/governance adjacencies:
+1. **AppSec & Supply Chain (SAST/SCA/ASPM/DAST):** Snyk, Aikido, Semgrep, Cycode, Checkmarx, Veracode, GHAS, Endor Labs, Socket, Wiz, Trivy, Mend.io, GitLab Ultimate, Qualys TotalAppSec.
+2. **AI Code Review & Static Quality:** CodeRabbit, Qodo, Greptile, SonarQube, Codacy, DeepSource, GitHub Copilot Code Review.
+3. **AI & Automated QA / Visual / API Testing:** TestSprite, QA.tech, Octomind, BrowserStack, TestRail, Postman, Playwright, Applitools, Cypress, Katalon, Bugster, LambdaTest, Testim, mabl.
+4. **Observability, Synthetic Monitoring & Delivery:** Sentry, Datadog, New Relic, Checkly, Harness, Lighthouse, Grafana, PagerDuty, Better Stack, LaunchDarkly.
+5. **Compliance, Requirements & Governance:** Vanta, Drata, Sprinto, Jama Connect, Linear, Productboard, Jira, OneTrust.
+6. **AI Application Eval, Gateway & Governance:** LangSmith, Langfuse, Braintrust, Promptfoo, DeepEval, Ragas, Arize Phoenix, Helicone, Fiddler AI.
 
 **Observed Market Convergence & Gap:**  
 While many vendors are expanding horizontally (e.g., Cycode and Checkmarx adding ASPM graphs, Semgrep and Snyk adding AI triage/guardrails, TestSprite and QA.tech adding spec-to-test agents, and Vanta/Drata adding Trust Centers), we did not find public documentation of a single commercial platform that combines **Promise-to-Product requirement verification**, **defensive security + functional QA**, and **client acceptance / software handover passports** for both technical teams and nontechnical buyers. *(Note: Absence of public documentation does not prove no competitor offers or is building an adjacent workflow; this remains an ongoing market-monitoring item.)*
