@@ -1,6 +1,7 @@
 # ADR-001: Turborepo Monorepo & Modular Monolith Backend
 
-- **Status:** Proposed (Pending SPEC-002 Validation)
+- **Status:** Accepted (Conditional) — `DEC-01` Accepted; `DEC-06` (Celery + Valkey) Accepted (Conditional) (`SPEC-002` Phase D, Product Owner Authorization `2026-12-09`)
+- **Canonical Backend Layout:** `apps/api/src/domains/` (validated in `SPEC-003`/`005`; worker/broker reliability validated in `SPEC-004`/`015`, at-least-once + idempotency).
 - **Date:** 2026-12-09
 - **Deciders:** Principal Software Architect, Senior Full Stack Engineer, DevSecOps Engineer
 

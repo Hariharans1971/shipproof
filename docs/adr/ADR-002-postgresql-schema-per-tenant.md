@@ -1,6 +1,7 @@
 # ADR-002: PostgreSQL Single Database with Shared Platform Schema & Schema-Per-Tenant
 
-- **Status:** Proposed (Pending SPEC-002 Validation & Benchmarking)
+- **Status:** Accepted (Conditional) — `DEC-02` & `DEC-08` Accepted (Conditional) (`SPEC-002` Phase D, Product Owner Authorization `2026-12-09`)
+- **Conditions:** Hybrid tenancy (`platform` + `tenant_<id>` + Enterprise `dedicated_db`) & relational Assurance Graph CTEs require server-side RBAC (`policies.py`), `SET LOCAL search_path`, `shipproof_migrator`/`app` role separation, cross-tenant isolation tests (blocking any affected release), and `SPEC-007`/`066` benchmarks. Schema-per-tenant is not a standalone security boundary.
 - **Date:** 2026-12-09
 - **Deciders:** PostgreSQL Database Architect, Multi-tenant SaaS Architect, Application Security Architect
 

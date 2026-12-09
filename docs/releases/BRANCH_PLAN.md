@@ -19,18 +19,17 @@
 
 1. `chore/000-project-constitution` (`SPEC-000`, `Merged` into `develop` at `fe0206b`, PR #1)
 2. `docs/001-product-specification` (`SPEC-001`, `Merged` into `develop` at `e9936ec`, PR #3; human approved at `38225a8`)
-3. `docs/governance-recovery-closure` (`INC-001` governance recovery closure, active)
-4. `docs/002-system-architecture` (`SPEC-002`, `Draft`, not started)
+3. `docs/governance-recovery-closure` (`INC-001` governance recovery closure, `Merged` into `develop` at `7af7478`)
+4. `docs/002-system-architecture` (`SPEC-002`, `Verified and Approved for Merge` into `develop`, `2026-12-09`; not yet merged)
+5. `chore/003-monorepo-foundation` (`SPEC-003`)
+6. `chore/004-local-infrastructure` (`SPEC-004`)
+7. `chore/005-ci-quality-gates` (`SPEC-005`)
+8. `feat/006-database-foundation` (`SPEC-006`)
+9. `feat/007-tenant-isolation` (`SPEC-007`)
+10. `feat/008-authentication` (`SPEC-008`)
+11. `feat/009-rbac` (`SPEC-009`)
+12. `feat/010-object-storage` (`SPEC-010`)
 
 > **Incident Closure (`INC-001`):** Accidental PR #2 merge into `main` (`2348be8`) was non-destructively reverted via PR #4 (`889fdbd`, matching `2d71f1e` tree), and `SPEC-001` merged cleanly into `develop` via PR #3 (`e9936ec`). See [`INC-001`](../governance/incidents/INC-001-branch-governance-recovery.md) for pre-release ancestry checks required before the first legitimate `main` release.
-3. `docs/002-system-architecture` (`SPEC-002`)
-4. `chore/003-monorepo-foundation` (`SPEC-003`)
-5. `chore/004-local-infrastructure` (`SPEC-004`)
-6. `chore/005-ci-quality-gates` (`SPEC-005`)
-7. `feat/006-database-foundation` (`SPEC-006`)
-8. `feat/007-tenant-isolation` (`SPEC-007`)
-9. `feat/008-authentication` (`SPEC-008`)
-10. `feat/009-rbac` (`SPEC-009`)
-11. `feat/010-object-storage` (`SPEC-010`)
 
 For the complete `SPEC-000` through `SPEC-069` branch mapping, see [`SPECIFICATION_REGISTER.md`](./SPECIFICATION_REGISTER.md).

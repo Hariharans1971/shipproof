@@ -1,0 +1,8 @@
+# SPEC-002 Phase A: Frontend Architecture Evaluation (Domain B)
+
+- **Provisional Stack:** Next.js App Router (`v16.5.0`, `MIT`), React 19, TypeScript, Tailwind CSS, `shadcn/ui` + Radix UI (`MIT`), Lucide React (`ISC`/`MIT`), TanStack Query + TanStack Table (`MIT`), React Hook Form + Zod (`MIT`), `@xyflow/react` (`MIT` core), Recharts (`MIT`), Storybook (`MIT`, optional UI catalog).
+- **Server vs. Client Boundaries:**
+  - **Public Website (`13` categories):** Server Components (RSC) + static/ISR rendering for `/`, `/product`, `/features`, `/solutions`, `/how-it-works`, `/pricing`, `/docs`, `/integrations`, `/security`, `/about`, `/legal/*` for SEO and fast LCP (`SPEC-001-NFR-001`).
+  - **Authenticated App (`22` categories):** App Router route groups separating `(app)/w/[slug]/*` (customer workspace), `(client)` (scoped `Client Reviewer`), and `(admin)/admin/*` (`Platform Administrator`). Interactive Trust Map (`@xyflow/react`), tables (`TanStack Table`), and forms (`RHF + Zod`) run as Client Components consuming typed OpenAPI/Zod clients via TanStack Query.
+- **UI States, Accessibility & Performance:** Every page implements the 6 canonical states (`loading`, `empty`, `error`, `permission-denied`, `partial-data`, `success`), WCAG 2.1/2.2 AA (`SPEC-001-NFR-005` verified via `axe-core`), keyboard-accessible table fallback for the `@xyflow/react` Trust Map, and externalized i18n message bundles (`SPEC-001-NFR-014`).
+- **Auth & Security Boundary:** Frontend middleware/session hooks improve UX only; all authorization is enforced by `apps/api` (`policies.py`). Never expose secrets or unredacted findings in client bundles.

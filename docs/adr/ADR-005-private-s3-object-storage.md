@@ -1,6 +1,7 @@
 # ADR-005: Private S3-Compatible Object Storage with PostgreSQL Metadata Ledger
 
-- **Status:** Proposed (Pending SPEC-002 Validation)
+- **Status:** Accepted (Conditional — Production Provider Deferred) — `DEC-04` Local SeaweedFS Accepted (Conditional); `DEC-05` Production Vendor Deferred (`Cloudflare R2` vs. `AWS S3`); `DEC-09` Tamper-Evident Passport Accepted (`SPEC-002` Phase D, Product Owner Authorization `2026-12-09`)
+- **Note:** MinIO Community (`AGPLv3`) is excluded (archived upstream 2026); SeaweedFS (`Apache-2.0`, RustFS fallback) is conditional on `SPEC-004`/`010` S3/presigned/SHA-256 tests. Production vendor selection remains deferred until security, `legal_hold`, residency, and recovery requirements are verified.
 - **Date:** 2026-12-09
 - **Deciders:** Principal Software Architect, Application Security Architect
 
