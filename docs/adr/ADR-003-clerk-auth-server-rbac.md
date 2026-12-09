@@ -1,6 +1,7 @@
 # ADR-003: Clerk Authentication with Independent Server-Side RBAC
 
-- **Status:** Proposed (Pending SPEC-002 Validation)
+- **Status:** Accepted — `DEC-03` Accepted (`SPEC-002` Phase D, Product Owner Authorization `2026-12-09`)
+- **Conditions:** Clerk sits behind internal `AuthProvider` with independent PostgreSQL-backed authorization (`policies.py`, 11 roles); JWKS/RBAC verified in `SPEC-008`/`009`; pricing & enterprise parity remain subject to future validation.
 - **Date:** 2026-12-09
 - **Deciders:** Application Security Architect, Multi-tenant SaaS Architect
 

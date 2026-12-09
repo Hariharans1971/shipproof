@@ -1,0 +1,8 @@
+# SPEC-002 Phase A.1: Assurance Graph & Evidence Integrity Evaluation
+
+- **Persistence Choice:** **PostgreSQL relational graph + recursive CTEs** inside `tenant_<id>` (`assurance_nodes`, `assurance_edges`, `evidence_artifacts`, `verifications`, `approvals`, `release_candidates`, `passports`). Do **not** introduce a dedicated graph database (e.g., Neo4j) unless post-Pilot telemetry proves relational CTEs cannot meet `SPEC-001-NFR-001` (`< 300ms` P95 on 100-node projects).
+- **End-to-End Traceability Support:** Directly links `Requirement (rev)` ↔ `Feature` ↔ `ApplicationComponent` ↔ `RepositoryRevision (SHA)` ↔ `TargetEnvironment` ↔ `TestCase` ↔ `TestRun` ↔ `Finding` ↔ `RemediationProposal` ↔ `ApprovedChange` ↔ `VerificationResult` ↔ `Approval` ↔ `ReleaseCandidate` ↔ `EvidencePassport` ↔ `ClientAcceptance` ↔ `HandoverBundle`.
+- **Stale Evidence Detection:** Code, config, requirement, or target URL changes traverse `assurance_edges` to transition dependent evidence to `Stale` (`BR-007`); unknown change impact conservatively marks linked nodes `Stale`.
+- **Tamper-Evident Records vs. Absolute Immutability:**
+  - **Tamper-Evident (What ShipProof Enforces):** Append-only `audit_events`, SHA-256 checksums on all `storage_objects` and Passports (`SPEC-001-NFR-011`), cryptographic signatures on Passport v2 (`MOD-19`), and immutable point-in-time `ReleaseCandidate` snapshots (with live validity badges if underlying evidence later becomes `Stale`).
+  - **Not Absolute Immutability:** Retention TTL expiration, GDPR/DPDP user deletion (`MOD-01`), and confirmed workspace deletion (`MOD-02`, `DROP SCHEMA` + object purge) must delete customer data unless blocked by an active `legal_hold` (`MOD-35-FEAT-004`).

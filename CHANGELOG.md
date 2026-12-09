@@ -4,13 +4,17 @@ All notable changes to ShipProof will be documented in this file following [Keep
 
 ## [Unreleased]
 
+### Verified & Approved for Merge (`SPEC-002` — `docs/002-system-architecture`, Product Owner Ratified `2026-12-09`)
+- Completed `SPEC-002` System Architecture (Phases A, A.1, B, C, C.1, and D): `28` architecture specs (`23` Mermaid diagrams), `25` `SPEC-002-AR-*`, `20` `SPEC-002-AC-*`, `122/122` FR & `16/16` NFR traceability, `67/67` downstream `SPEC-003`–`069` mappings, `16` risks (`ARCH-RISK-001`–`016`), `scripts/verify_spec_002.py`, and controlled fixture tests.
+- Recorded explicit Product Owner ratification (`2026-12-09`) for `DEC-01`–`DEC-14`: `ADR-003` & `ADR-004` `Accepted`; `ADR-001` & `ADR-002` `Accepted (Conditional)`; `ADR-005` `Accepted (Conditional — Production Provider Deferred)`. (`SPEC-002` not yet merged into `develop`; `v0.1.0` remains unreleased.)
+
 ### Governance & Recovery (`INC-001` — `docs/governance-recovery-closure`)
 - Closed branch governance incident [`INC-001`](./docs/governance/incidents/INC-001-branch-governance-recovery.md): accidental PR #2 merge into `main` (`2348be8`) was non-destructively reverted via PR #4 (`889fdbd`, restoring `main` tree to `2d71f1e`), GitHub default branch set to `develop` (`origin/HEAD` → `refs/remotes/origin/develop`), and owner-reported rulesets (`shipproof-main-protection`, `shipproof-develop-protection`) + pre-`main` release ancestry checks documented. (`v0.1.0` remains unreleased.)
 
 ### Merged (`SPEC-001` — `e9936ec`, PR #3 into `develop`, Human Approved `38225a8`)
 - Formalized `specs/001-product-specification/*` covering all 35 product modules (`MOD-01`–`MOD-35`), 122 features, 122 feature-level FRs (`SPEC-001-FR-001`–`122`), 145 acceptance criteria (`122` feature + `23` core/cross-cutting), 16 NFRs, 35 business rules, 63 competitors, 17 personas (B2C & B2B), 13 public + 22 authenticated app page categories, 5-tier provider-independent commercial model, Assurance Graph, Evidence Passport, and end-to-end traceability.
 - Completed Phase C independent audit (`specs/001-product-specification/audit/*`), reconciled `docs/product/*` and `BRANCH_PLAN.md`, upgraded `scripts/verify_spec_001.py`, and added controlled negative-fixture tests in `scripts/test_validators.py`.
-- Human approval recorded (`2026-12-09`): `SPEC-001` set to `Verified and Approved for Merge` into `develop` (not yet merged into `develop`; `v0.1.0` remains unreleased) and `FIND-012` accepted as a documented low-severity research limitation.
+- Human approval recorded (`2026-12-09`, `38225a8`): `SPEC-001` approved and `FIND-012` accepted as a documented low-severity research limitation, then merged into `develop` at `e9936ec` (PR #3; `v0.1.0` remains unreleased).
 - Branch governance incident recorded (`2026-12-09`): GitHub PR #2 was accidentally merged into `main` (`2348be8`) instead of `develop`.
 - Resolved Spec Kit 6-file CRLF/LF manifest warning via `.gitattributes` override (`.specify/scripts/powershell/*.ps1 text eol=lf`).
 

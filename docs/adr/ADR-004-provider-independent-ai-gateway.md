@@ -1,6 +1,7 @@
 # ADR-004: Provider-Independent AI Gateway with Zero Data Retention Enforcement
 
-- **Status:** Proposed (Pending SPEC-002 Validation)
+- **Status:** Accepted — `DEC-07` Accepted (`SPEC-002` Phase D, Product Owner Authorization `2026-12-09`)
+- **Implementation Refinement:** Internal `HTTPX`-based provider adapters + Pydantic v2 structured outputs (simplified from LiteLLM proxy); fail-closed ZDR/endpoint allowlists, secret redaction, deterministic local mocks, and human approval gates (`SPEC-020`, `SPEC-050`).
 - **Date:** 2026-12-09
 - **Deciders:** AI Engineer, Application Security Architect
 
