@@ -31,7 +31,7 @@ out/
 coverage/
 
 # Local Infrastructure Volumes (Postgres, Valkey/Redis, SeaweedFS/RustFS)
-data/
+/data/
 volumes/
 pgdata/
 valkey-data/
