@@ -1,33 +1,20 @@
-# ShipProof — Product Roadmap (`v0.1.0` – `v1.0.0`)
+# ShipProof â€” Product Roadmap (`v0.1.0` â€“ `v1.0.0`)
 
-**Version:** 0.0.1 (Stage 01)  
+**Version:** 0.0.1 (`SPEC-000` Reconciled)
 **Last Updated:** 2026-12-09
+**Specification Register:** [`SPECIFICATION_REGISTER.md`](../releases/SPECIFICATION_REGISTER.md)
 
 ---
 
 ## Phase Overview
 
-| Phase | Target Versions | Focus |
-| :--- | :--- | :--- |
-| **Stage 01 (Current)** | `v0.0.1` | Product Research, 50+ Competitor & 20 OSS Analysis, Proposed ADRs, Architecture & Security Governance. |
-| **SDD Specs (`SPEC-000`–`SPEC-005`)** | `v0.1.0` (Pre-code & Foundation) | `SPEC-000` Constitution → `SPEC-001` Product Reqs → `SPEC-002` System Architecture → `SPEC-003` Monorepo → `SPEC-004` Docker Infra → `SPEC-005` CI/Quality Gates. |
-| **MVP** | `v0.1.0` – `v0.3.0` | Multi-tenant core, Discovery & Trust Map, Promise-to-Product, Defensive Security & QA, Unified Findings, Passport v1. |
-| **Pilot** | `v0.4.0` – `v0.5.0` | Digital Twin, Modular Test Packs, Change Impact Intelligence, Client Acceptance & Handover, `axe-core` & `Lighthouse`. |
-| **Beta** | `v0.6.0` – `v0.8.0` | Controlled Safe Fix Sandbox, Continuous Monitoring, AI Governance & Evals, Billing, Enterprise Controls & Platform Admin. |
-| **GA / Long-Term** | `v0.9.0` – `v1.0.0` | Application Cost Intelligence, Full Compliance Evidence (SOC 2 / ISO), Enterprise BYOC/VPC readiness. |
-
----
-
-## Detailed Milestone Breakdown
-
-- **`v0.1.0` — Core Platform & Governance Foundation:** Monorepo scaffold, PostgreSQL multi-tenant schema engine, Clerk auth + RBAC, S3 private storage, Application Registry.
-- **`v0.2.0` — Discovery, Trust Map & Promise-to-Product:** Repo profiling, React Flow Trust Map, Assurance Graph v1, Requirement Extraction, Missing Feature Detection.
-- **`v0.3.0` — Assurance Engine & MVP Release:** Defensive security/dependency checks, Automated Playwright QA, Guided Manual QA, Unified Findings, AI Explanations, Release-Readiness Gate, Trust Evidence Passport v1.
-- **`v0.4.0` — Intelligence & Modular QA (Pilot 1):** Digital Twin modeling, Modular Test Packs, Change Impact Intelligence, Independent Regression Testing.
-- **`v0.5.0` — Client Acceptance & Web Quality (Pilot 2):** Client Acceptance Workspace, Software Ownership & Handover, `axe-core` Accessibility & `Lighthouse` Performance.
-- **`v0.6.0` — Safe Fix Sandbox & Monitoring (Beta 1):** Controlled Safe Fix Sandbox with human approval gates, Continuous Application Monitoring.
-- **`v0.7.0` — AI Governance & Evaluation (Beta 2):** AI Governance & Accountability ledger, AI Application Evaluation suite, Privacy & Compliance Evidence (ASVS/GDPR).
-- **`v0.8.0` — Commercialization & Scale (Beta 3):** Subscription & Billing, Usage Metering, Enterprise SSO/SCIM, Platform Admin Console.
-- **`v0.9.0` – `v1.0.0` — Cost Intelligence & GA:** Application Cost Intelligence, Full Compliance Evidence, Hardening, Penetration Test & GA Launch.
-
-See [VERSION_ROADMAP.md](../releases/VERSION_ROADMAP.md) and [BRANCH_PLAN.md](../releases/BRANCH_PLAN.md) for engineering execution details.
+| Phase | Target Versions | Spec Range | Focus |
+| :--- | :--- | :--- | :--- |
+| **Stage 01 (Merged)** | `v0.0.1` | Historical (`d4db89c`) | Product Research, 51 Competitors, 20 OSS References, 5 Proposed ADRs. |
+| **Governance & Architecture** | `v0.1.0` (Pre-Code) | `SPEC-000` â€“ `SPEC-002` | Constitution (`SPEC-000`), Formal Product Spec (`SPEC-001`), System Architecture (`SPEC-002`). |
+| **MVP Foundation & Core** | `v0.1.0` | `SPEC-003` â€“ `SPEC-015` | Monorepo, Docker, CI, DB, Tenant Isolation, Auth, RBAC, S3, Accounts, Workspaces, Public Web, Dashboard, Workers. |
+| **MVP Discovery & Reqs** | `v0.2.0` | `SPEC-016` â€“ `SPEC-025` | GitHub, Discovery, Trust Map, Assurance Graph, AI Gateway, Requirements, Promise-to-Product, Reporting, Notifications. |
+| **MVP Assurance & Passport** | `v0.3.0` | `SPEC-026` â€“ `SPEC-035` | Defensive Security, Deps/Licenses, Code Quality, Functional & Manual QA, Unified Findings, AI Guidance, Basic Retest & Release Gate, Passport v1, Staging. |
+| **Pilot** | `v0.4.0` â€“ `v0.5.0` | `SPEC-036` â€“ `SPEC-046` | Digital Twin v2, Modular Test Packs, Change Intelligence, Independent Regression, Signed Passport v2, Client Acceptance, Handover, Accessibility, Performance, CI Gates. |
+| **Beta** | `v0.6.0` â€“ `v0.8.0` | `SPEC-047` â€“ `SPEC-059` | Safe Fix Sandbox, Continuous Monitoring, AI Governance & Eval, Privacy & Compliance (ASVS/GDPR), Integrations Hub, Billing/Usage, Platform Admin, SSO/SCIM. |
+| **GA / Long-Term** | `v0.9.0` â€“ `v1.0.0` | `SPEC-060` â€“ `SPEC-069` | Cost Intelligence, SOC2/ISO Evidence, Dedicated-DB Isolation, Custom Policy, Multi-Region, DR/Runbooks, Scale Benchmarks, Security Audit, Production Deploy & GA. |

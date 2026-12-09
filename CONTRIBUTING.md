@@ -1,27 +1,21 @@
 # Contributing to ShipProof
 
-Thank you for contributing to ShipProof. All human engineers and AI coding agents must follow the standards below and the canonical rules in [AGENTS.md](./AGENTS.md).
+Thank you for contributing to ShipProof. All human engineers and AI coding agents must follow [`.specify/memory/constitution.md`](./.specify/memory/constitution.md) and [`AGENTS.md`](./AGENTS.md).
 
 ---
 
-## 1. Git Workflow
+## 1. Specification-Driven Workflow
 
-- **Protected Branches:** `main` (releases only) and `develop` (integration). Never commit directly to `main` or `develop`.
-- **Working Branches:** Create branches only when work begins: `feat/*`, `fix/*`, `refactor/*`, `docs/*`, `test/*`, `chore/*`, `release/*`, `hotfix/*`.
-- **Commits:** Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
+- Work follows `Research → Specify → Clarify → Plan → Tasks → Analyze → Approve → Implement → Verify → Review → Merge → Release`.
+- See [SPECIFICATION_WORKFLOW.md](./docs/governance/SPECIFICATION_WORKFLOW.md) and [SPECIFICATION_REGISTER.md](./docs/releases/SPECIFICATION_REGISTER.md).
 
----
+## 2. Git & PR Standards
 
-## 2. Code & File-Size Standards
+- **Protected Branches:** `main` and `develop`. One branch per `SPEC-XXX` created only when work begins.
+- **Commits:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
+- **PRs:** Must complete [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md) and pass all [QUALITY_GATES.md](./docs/governance/QUALITY_GATES.md) checks.
 
-- **1,000-Line Hard Ceiling:** No manually maintained source file may reach 1,000 lines (target 100–400 lines).
-- **Domain Separation:** Separate routing, schemas, models, repositories, services, authorization policies, and tests.
-- **Quality Gates:** All PRs must pass `ruff`, `mypy`, `pytest` (including cross-tenant isolation tests), `pnpm lint`, `pnpm typecheck`, `vitest`, and `pip-audit`. See [QUALITY_GATES.md](./docs/testing/QUALITY_GATES.md).
+## 3. Code & Security Standards
 
----
-
-## 3. Security & Privacy
-
-- Never commit secrets, credentials, or customer data.
-- Never bypass tenant isolation or server-side RBAC.
-- Review [SECURITY.md](./SECURITY.md) and [SECURITY_REQUIREMENTS.md](./docs/security/SECURITY_REQUIREMENTS.md) before submitting changes.
+- **File Size:** Maximum **999 lines** per manually maintained source file (target 100–400 lines).
+- **Security & Privacy:** Never commit secrets; never bypass tenant isolation or server-side RBAC; defensive assurance only. See [SECURITY.md](./SECURITY.md).

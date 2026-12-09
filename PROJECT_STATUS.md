@@ -1,31 +1,20 @@
-# ShipProof — Project Status
+# ShipProof â€” Project Status
 
-**Current Version:** `0.0.1`  
-**Current Branch:** `docs/001-product-research`  
-**Current Stage:** Stage 01 — Product Research & Engineering Governance (Final Review Complete)  
-**Next Target Sequence:** Merge Stage 01 → `SPEC-000` → `SPEC-001` → `SPEC-002` → `SPEC-003` → `SPEC-004` → `SPEC-005` → Approved Specification Roadmap  
+**Current Version:** `0.0.1` (targeting `v0.1.0`)
+**Current Branch:** `chore/000-project-constitution` (base `93d7e16` on `develop`)
+**Current Specification:** `SPEC-000` â€” Project Constitution & Engineering Governance (Phase B & Phase C)
 **Last Updated:** 2026-12-09
 
 ---
 
-## Stage 01 Final Review Status
+## Milestone & Specification Progress
 
-- **Research & Licenses:** Verified 51 competitors (including Strix deep-dive), 20 open-source engineering references, Redis vs. Valkey licensing, and object storage alternatives (AWS S3, Cloudflare R2, SeaweedFS, RustFS, Garage; flagged MinIO Community archival).
-- **ADRs & Multi-Tenancy:** Marked ADRs 001–005 and schema-per-tenant multi-tenancy as **Proposed (Pending `SPEC-002` Validation)**; removed unverified numeric scaling thresholds in favor of required future benchmarks.
-- **AI Privacy:** Explicitly documented that no AI API provider guarantees ZDR across all endpoints, models, or account tiers.
-- **SDD Roadmap:** Reconciled next-stage sequence (`SPEC-000` through `SPEC-005` and the 69 implementation stages).
-- **Verification:** All internal markdown links, agent config paths, file-length policy (max 999 lines), and secret-hygiene checks passed.
-
----
-
-## Specification-Driven Development Queue (Not Started — Awaiting Authorization)
-
-| Step | Scope | Status |
+| Item | Status | Notes |
 | :--- | :--- | :--- |
-| **Merge Stage 01** | Merge `docs/001-product-research` after human review | **Ready for Review** |
-| **`SPEC-000`** | Project Constitution & Engineering Governance | **Not Started** |
-| **`SPEC-001`** | Formalize Existing Product Research & Requirements | **Not Started** |
-| **`SPEC-002`** | System Architecture (validates proposed ADRs 001–005) | **Not Started** |
-| **`SPEC-003`** | Monorepo Foundation | **Not Started** |
-| **`SPEC-004`** | Local Docker Infrastructure | **Not Started** |
-| **`SPEC-005`** | CI and Quality Gates | **Not Started** |
+| **Stage 01: Product Research & Governance** | **Completed & Merged** | Committed at `d4db89c`, merged into `develop` at `93d7e16`. |
+| **`SPEC-000`: Project Constitution & Governance** | **Verified and Approved for Merge** | Constitution `v1.0.0` ratified (`2026-12-09`); `github/spec-kit v1.4.9` (`agy` Antigravity integration active); 70-spec register & 35 modules mapped; 20 custom + 9 Spec Kit skills verified. (Not yet merged.) |
+| **`SPEC-001`: Formal Product Specification** | **Not Started** | Branch `docs/001-product-specification` (awaiting `SPEC-000` merge). |
+| **`SPEC-002`: System Architecture** | **Not Started** | Branch `docs/002-system-architecture` (validates proposed ADRs 001â€“005). |
+| **`SPEC-003` â€“ `SPEC-005`: Foundation & CI** | **Not Started** | Monorepo (`chore/003-*`), Docker (`chore/004-*`), CI (`chore/005-*`). |
+| **`SPEC-006` â€“ `SPEC-010`: Core Platform** | **Not Started** | DB, Tenant Isolation, Auth, RBAC, Object Storage. |
+| **`SPEC-011` â€“ `SPEC-069`: Product Roadmap** | **Planned (`Draft`)** | Tracked in [SPECIFICATION_REGISTER.md](./docs/releases/SPECIFICATION_REGISTER.md). |
