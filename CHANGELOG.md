@@ -4,9 +4,11 @@ All notable changes to ShipProof will be documented in this file following [Keep
 
 ## [Unreleased]
 
-### Added (`SPEC-001` — `docs/001-product-specification`)
+### Added (`SPEC-001` — `docs/001-product-specification`, Human Approved `2026-12-09`)
 - Formalized `specs/001-product-specification/*` covering all 35 product modules (`MOD-01`–`MOD-35`), 122 features, 122 feature-level FRs (`SPEC-001-FR-001`–`122`), 145 acceptance criteria (`122` feature + `23` core/cross-cutting), 16 NFRs, 35 business rules, 63 competitors, 17 personas (B2C & B2B), 13 public + 22 authenticated app page categories, 5-tier provider-independent commercial model, Assurance Graph, Evidence Passport, and end-to-end traceability.
 - Completed Phase C independent audit (`specs/001-product-specification/audit/*`), reconciled `docs/product/*` and `BRANCH_PLAN.md`, upgraded `scripts/verify_spec_001.py`, and added controlled negative-fixture tests in `scripts/test_validators.py`.
+- Human approval recorded (`2026-12-09`): `SPEC-001` set to `Verified and Approved for Merge` into `develop` (not yet merged into `develop`; `v0.1.0` remains unreleased) and `FIND-012` accepted as a documented low-severity research limitation.
+- Branch governance incident recorded (`2026-12-09`): GitHub PR #2 was accidentally merged into `main` (`2348be8`) instead of `develop`.
 - Resolved Spec Kit 6-file CRLF/LF manifest warning via `.gitattributes` override (`.specify/scripts/powershell/*.ps1 text eol=lf`).
 
 ### Merged (`SPEC-000` — `fe0206b`, PR #1 into `develop`)
