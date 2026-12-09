@@ -27,7 +27,13 @@
 
 ---
 
-## 3. Recommended GitHub Branch Protection & Rulesets
+## 3. GitHub Branch Protection, Rulesets & Incident History
 
-*(Documented for human repository administrators; never modified automatically by agents.)*
-- **`main` & `develop`:** Require pull request before merging, require ≥ 1 human approval, dismiss stale reviews on new commits, require status checks (`ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `vitest`, `governance-verify`) to pass, block force pushes, block branch deletion, and restrict direct pushes.
+### Owner-Reported Rulesets (`2026-12-09`)
+*(Reported active by repository owner; individual rules, exact target patterns, bypass permissions, and enforcement behavior have **not** been independently verified via GitHub API/UI from this local environment.)*
+- **`shipproof-main-protection`** & **`shipproof-develop-protection`**: Each displays 3 branch rules targeting 1 branch with intended configuration: restrict branch deletion, block force pushes, require pull requests before merging, require conversation resolution, and 0 mandatory external approvals initially.
+- **Planned CI Enforcement (`SPEC-005`):** Required CI status checks (`ruff`, `mypy`, `pytest`, `pnpm lint`, `pnpm typecheck`, `vitest`, `verify_governance.py`, `verify_spec_001.py`) and release-source branch validation will be introduced during `SPEC-005`.
+
+### Future Release Integration Safety (`INC-001`)
+- Accidental PR #2 squash merge (`2348be8`) and revert PR #4 (`889fdbd`) remain in `main`'s immutable history (see [`INC-001`](./incidents/INC-001-branch-governance-recovery.md)).
+- Before the first legitimate release into `main`, require: full release-tree comparison, review of Git ancestry and merge behavior, verification that intended release files are not omitted, complete release acceptance checks, and explicit human authorization.

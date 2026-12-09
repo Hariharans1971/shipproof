@@ -1,6 +1,6 @@
 # SPEC-001: Verification Evidence
 
-- **Verification Status:** `Verified and Approved for Merge` (into `develop`; not yet merged into `develop`)
+- **Verification Status:** `Merged` (`e9936ec` into `develop`, PR #3; `v0.1.0` unreleased)
 - **Human Approval Date:** `2026-12-09` (`SPEC-001` approved; `FIND-012` accepted as documented low-severity research limitation)
 - **Audit Phase:** Phase C Independent Product Specification Audit Complete
 
@@ -28,4 +28,4 @@
    - Default integration: `agy` | Modified managed files: `0` | Missing managed files: `0`
 
 5. **`git --no-pager diff --check`** — Exit Code: `0` (plus untracked Markdown/Python check).
-*(Note: No application runtime tests exist or were executed during `SPEC-001`. Competitor URLs were not fetched live during Phase C. The working tree contains uncommitted Phase B, C, and D deliverables awaiting authorization for Git commit/push/merge into `develop`. Branch Governance Incident: GitHub PR #2 was accidentally merged into `main` as commit `2348be8` instead of `develop`.)*
+*(Note: No application runtime tests exist or were executed during `SPEC-001`. Competitor URLs were not fetched live during Phase C. `INC-001` closed: PR #2 (`2348be8`) reverted on `main` via PR #4 (`889fdbd`), and `SPEC-001` merged into `develop` via PR #3 (`e9936ec`).)*
