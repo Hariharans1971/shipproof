@@ -17,4 +17,4 @@
 - [x] `SPEC-001-TASK-012`: Author all 6 Phase C audit reports (`specs/001-product-specification/audit/*.md`), update `verification.md`, `PROJECT_STATUS.md`, and `CHANGELOG.md`, and run final verification.
 
 ## Phase D (Human Approval & Finalization)
-- [x] `SPEC-001-TASK-013`: Obtain explicit human approval of `SPEC-001` and acceptance of `FIND-012` (`2026-12-09`), record `PR #2` branch governance incident (`2348be8` into `main`), and update status to `Verified and Approved for Merge` (into `develop`).
+- [x] `SPEC-001-TASK-013`: Obtain explicit human approval of `SPEC-001` and acceptance of `FIND-012` (`38225a8`), merge `SPEC-001` into `develop` (`e9936ec`, PR #3), and close `INC-001` (`889fdbd` restoring `main` to `2d71f1e`).

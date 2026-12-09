@@ -8,8 +8,8 @@
 
 ## 1. Branching Model
 
-- **`main`**: Production-ready tagged releases only.
-- **`develop`**: Integration branch (`93d7e16` currently holds merged Stage 01 research `d4db89c`).
+- **`main`**: Stable, tagged production releases only. Restored to `2d71f1e` file contents via revert PR #4 (`889fdbd`) after `INC-001`; `v0.1.0` unreleased.
+- **`develop`**: Integration branch & GitHub default branch (`origin/HEAD` → `refs/remotes/origin/develop`); holds merged Stage 01 (`93d7e16`), `SPEC-000` (`fe0206b`, PR #1), and `SPEC-001` (`e9936ec`, PR #3).
 - **`docs/001-product-research`**: Completed historical Stage 01 branch (preserved, never rewritten).
 - **One working branch per specification** (`chore/*`, `docs/*`, `feat/*`, `fix/*`, `refactor/*`, `test/*`, `release/*`, `hotfix/*`), created **only** when work on that specification begins.
 
@@ -17,10 +17,12 @@
 
 ## 2. Canonical Immediate Branches (`SPEC-000` â€“ `SPEC-010`)
 
-1. `chore/000-project-constitution` (`SPEC-000`, `Merged` at `fe0206b`, PR #1 into `develop`)
-2. `docs/001-product-specification` (`SPEC-001`, `Verified and Approved for Merge` into `develop`, `2026-12-09`; not yet merged into `develop`)
+1. `chore/000-project-constitution` (`SPEC-000`, `Merged` into `develop` at `fe0206b`, PR #1)
+2. `docs/001-product-specification` (`SPEC-001`, `Merged` into `develop` at `e9936ec`, PR #3; human approved at `38225a8`)
+3. `docs/governance-recovery-closure` (`INC-001` governance recovery closure, active)
+4. `docs/002-system-architecture` (`SPEC-002`, `Draft`, not started)
 
-> **Branch Governance Incident (`2026-12-09`):** GitHub PR #2 was accidentally merged into `main` as commit `2348be8` instead of `develop`. `v0.1.0` remains unreleased; awaiting explicit human authorization for branch remediation and merge into `develop`.
+> **Incident Closure (`INC-001`):** Accidental PR #2 merge into `main` (`2348be8`) was non-destructively reverted via PR #4 (`889fdbd`, matching `2d71f1e` tree), and `SPEC-001` merged cleanly into `develop` via PR #3 (`e9936ec`). See [`INC-001`](../governance/incidents/INC-001-branch-governance-recovery.md) for pre-release ancestry checks required before the first legitimate `main` release.
 3. `docs/002-system-architecture` (`SPEC-002`)
 4. `chore/003-monorepo-foundation` (`SPEC-003`)
 5. `chore/004-local-infrastructure` (`SPEC-004`)
