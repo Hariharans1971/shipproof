@@ -1,0 +1,334 @@
+name: ShipProof CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main, "release/*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  governance:
+    name: governance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+          enable-cache: true
+
+      - name: Run governance and specification validators
+        run: |
+          python scripts/verify_governance.py
+          python scripts/verify_spec_001.py
+          python scripts/verify_spec_002.py
+          python scripts/verify_spec_003.py
+          python scripts/verify_spec_004.py
+          python scripts/verify_spec_005.py
+          python scripts/verify_repo_completeness.py --mode committed --ref HEAD
+
+      - name: Run validator regression fixture suites
+        run: |
+          python scripts/test_validators.py
+          python scripts/test_spec_002_validators.py
+          python scripts/test_spec_003_validators.py
+          python scripts/test_spec_004_validators.py
+          python scripts/test_spec_005_validators.py
+          python scripts/test_repo_completeness.py
+
+      - name: Verify Spec Kit integration
+        run: uvx --from specify-cli==1.4.9 specify integration status
+
+      - name: Verify Git whitespace across base and head
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git diff --check "origin/${BASE_REF}...HEAD"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            git diff --check HEAD~1..HEAD
+          else
+            git diff --check
+          fi
+
+  quality-and-tests:
+    name: quality-and-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+          enable-cache: true
+
+      - name: Install frozen Node and Python dependencies
+        run: |
+          pnpm install --frozen-lockfile --strict-peer-dependencies
+          uv lock --check
+          uv sync --locked --all-packages
+
+      - name: Run Turborepo lint, typecheck, test, and build
+        run: |
+          pnpm exec turbo run lint typecheck test build --force --concurrency=2
+          pnpm run format:check
+
+      - name: Run Python formatting, import boundaries, and FastAPI health smoke
+        run: |
+          uv run --locked ruff format --check apps/api/src apps/worker/src tests
+          uv run --locked lint-imports
+          uv run --locked pytest apps/api/src apps/worker/src tests/test_python_isolation.py
+          uv run --locked python -c "
+          import threading, time, urllib.request, uvicorn
+          from shipproof_api.main import create_app
+          server = uvicorn.Server(uvicorn.Config(create_app(), host='127.0.0.1', port=18000, log_level='error'))
+          threading.Thread(target=server.run, daemon=True).start()
+          for _ in range(30):
+              try:
+                  with urllib.request.urlopen('http://127.0.0.1:18000/api/v1/health', timeout=2) as r:
+                      assert r.status == 200 and 'shipproof-api' in r.read().decode()
+                      break
+              except Exception:
+                  time.sleep(0.2)
+          else:
+              raise RuntimeError('FastAPI health smoke failed')
+          server.should_exit = True
+          "
+
+  contracts-parity:
+    name: contracts-parity
+    runs-on: ubuntu-latest
+    needs: [governance, quality-and-tests]
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+          enable-cache: true
+
+      - name: Verify cross-language OpenAPI and Zod contract parity
+        run: |
+          pnpm install --frozen-lockfile --strict-peer-dependencies
+          uv sync --locked --all-packages
+          command -v pnpm
+          uv run --locked pytest tests/test_openapi_zod_parity.py tests/test_python_isolation.py
+
+  infra-smoke:
+    name: infra-smoke
+    runs-on: ubuntu-latest
+    needs: [quality-and-tests]
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: shipproof-ci-${{ github.run_id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+
+      - name: Validate and run disposable Docker Compose smoke checks
+        run: |
+          docker compose config --quiet
+          docker compose up -d --wait
+          docker compose ps
+          python scripts/verify_infra_smoke.py
+
+      - name: Tear down disposable CI Compose resources
+        if: always()
+        run: docker compose down -v --remove-orphans
+
+  security:
+    name: security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+          enable-cache: true
+
+      - name: Lint GitHub Actions workflows with actionlint
+        run: |
+          curl -sSL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o /tmp/actionlint.tgz
+          tar -xzf /tmp/actionlint.tgz -C /tmp actionlint
+          /tmp/actionlint
+
+      - name: Scan repository for secrets with Gitleaks CLI
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o /tmp/gitleaks.tgz
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --no-banner --redact
+
+      - name: Audit Python and Node dependencies
+        run: |
+          pnpm install --frozen-lockfile --strict-peer-dependencies
+          pnpm audit --audit-level=high
+          uv sync --locked --all-packages
+          uv run --locked pip-audit
+
+      - name: Run OSV-Scanner on lockfiles
+        run: |
+          curl -sSL https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64 -o /tmp/osv-scanner
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner scan source --lockfile=uv.lock --lockfile=pnpm-lock.yaml
+
+      - name: Run Trivy config scan
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
+        with:
+          scan-type: "config"
+          scan-ref: "."
+          severity: "CRITICAL"
+          exit-code: "1"
+
+  windows-compat:
+    name: windows-compat
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+          enable-cache: true
+
+      - name: Verify PowerShell compatibility and core tests
+        shell: pwsh
+        run: |
+          pnpm install --frozen-lockfile --strict-peer-dependencies
+          uv sync --locked --all-packages
+          python scripts/verify_governance.py
+          python scripts/verify_spec_005.py
+          uv run --locked pytest
+          pnpm --filter @shipproof/contracts test
+
+  release-source-gate:
+    name: release-source-gate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.12.4"
+          python-version: "3.13.15"
+
+      - name: Validate release source and INC-001 ancestry
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          python scripts/verify_release_source.py --head-ref "$HEAD_REF" --base-ref "$BASE_REF" --head-commit HEAD --develop-ref origin/develop
+
+  ci-gate:
+    name: ci-gate
+    runs-on: ubuntu-latest
+    if: always()
+    needs:
+      - governance
+      - quality-and-tests
+      - contracts-parity
+      - infra-smoke
+      - security
+      - windows-compat
+      - release-source-gate
+    timeout-minutes: 5
+    env:
+      CI_NEED_RESULTS: ${{ toJson(needs) }}
+      GITHUB_EVENT_NAME: ${{ github.event_name }}
+      GITHUB_BASE_REF: ${{ github.base_ref }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Evaluate aggregate CI gate
+        run: |
+          python -c "
+          import json, os, sys
+          needs = json.loads(os.environ['CI_NEED_RESULTS'])
+          results = {k: v.get('result', '') for k, v in needs.items()}
+          os.environ['CI_NEED_RESULTS'] = json.dumps(results)
+          import scripts.verify_ci_gate as gate
+          sys.exit(gate.main())
+          "

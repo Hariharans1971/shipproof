@@ -1,0 +1,10 @@
+# CodeRabbit configuration — manual non-blocking review only (SPEC-005-DEC-005)
+language: "en-US"
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  auto_review:
+    enabled: false
+    drafts: false
+chat:
+  auto_reply: false

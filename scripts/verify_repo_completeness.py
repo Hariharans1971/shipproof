@@ -11,6 +11,7 @@ from pathlib import Path
 from verify_governance import REQUIRED_FILES as GOV_REQUIRED_FILES
 from verify_spec_002 import REQUIRED_ARCH, REQUIRED_CORE, REQUIRED_SUPPORT
 from verify_spec_003 import REQUIRED_CORE as S3_CORE, REQUIRED_SUBDOCS as S3_SUBDOCS
+from verify_spec_005 import REQUIRED_SPEC_005_DOCS
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -77,6 +78,9 @@ SPEC_004_REQUIRED = [
 ]
 
 
+SPEC_005_REQUIRED = [f"specs/005-ci-quality-gates/{rel}" for rel in REQUIRED_SPEC_005_DOCS]
+
+
 def get_required_inventory(present_paths: set[str] | None = None) -> list[str]:
     """Return deduplicated required repository document paths (ref-aware for SPEC-003+)."""
     ordered = GOV_REQUIRED_FILES + ADR_REQUIRED + SPEC_001_REQUIRED + SPEC_002_REQUIRED
@@ -90,6 +94,11 @@ def get_required_inventory(present_paths: set[str] | None = None) -> list[str]:
     )
     if include_spec004:
         ordered = ordered + SPEC_004_REQUIRED
+    include_spec005 = present_paths is None or any(
+        p.startswith("specs/005-ci-quality-gates/") for p in present_paths
+    )
+    if include_spec005:
+        ordered = ordered + SPEC_005_REQUIRED
     return list(dict.fromkeys(ordered))
 
 
