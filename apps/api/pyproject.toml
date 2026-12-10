@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipproof-api"
+version = "0.1.0"
+description = "ShipProof FastAPI modular monolith foundation"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi>=0.166.0,<0.167",
+  "pydantic>=2.14.4,<3.0",
+  "pydantic-settings>=2.16.4,<3.0",
+  "structlog>=26.1.0,<27.0",
+  "uvicorn[standard]>=0.56.0,<0.57",
+]
+
+[tool.setuptools]
+package-dir = { "shipproof_api" = "src" }
+packages = [
+  "shipproof_api",
+  "shipproof_api.core",
+  "shipproof_api.adapters",
+  "shipproof_api.domains",
+  "shipproof_api.domains.health",
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["shipproof_api.*"]
+ignore_missing_imports = true

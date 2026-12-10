@@ -1,0 +1,4 @@
+{
+  "extends": "@shipproof/config-typescript/react-library.json",
+  "include": ["src"]
+}

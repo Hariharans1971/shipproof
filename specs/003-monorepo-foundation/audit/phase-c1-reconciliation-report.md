@@ -1,0 +1,20 @@
+# SPEC-003 Phase C.1: Final Reconciliation Report
+
+- **Date:** `2026-12-10`
+- **Branch / Base:** `chore/003-monorepo-foundation` / `f700812`
+- **Scope:** Reconciles all `8` mandatory Phase C.1 corrections (`C1-01`–`C1-08`) prior to Phase D ratification closure.
+
+---
+
+## 1. Phase C.1 Corrections (`C1-01` – `C1-08`)
+
+| ID | Topic | Verified Evidence & Reconciliation | Updated Deliverables |
+| :--- | :--- | :--- | :--- |
+| **`C1-01`** | **Python Installation Bootstrap** | `T05.2` previously ran `uv sync --locked` before `apps/api/src` and `apps/worker/src` existed. Reconciled per Astral `uv` docs: `T05.2` runs `uv lock` + `uv sync --locked --all-packages --no-install-workspace` (installs third-party deps without failing on unfinished local `src/` packages), and **`T07.2`** runs `uv sync --locked --all-packages` after `T06.3`/`T07.1` create `apps/api/src` and `apps/worker/src`. | `tasks.md`, `plan.md`, `requirement-task-matrix.md` |
+| **`C1-02`** | **Workspace Synchronization** | Confirmed `uv sync --locked` without `--all-packages` may target only the root virtual workspace rather than all member distributions. Standardized **`uv sync --locked --all-packages`** for workspace-wide member installation and required `__file__` module-origin evidence in `T12.3`. | `tasks.md`, `python-package-layout.md`, `plan.md` |
+| **`C1-03`** | **Full Quality Gate Ordering** | `T11.1` previously ran `pnpm test` before `T12.1`/`T12.2` created backend and worker tests. Split into **`T11.1`** (Turborepo config & `--dry` graph validation only) and **`T14.2`** (full executable `lint`, `format:check`, `typecheck`, `test`, `build` after `T12` creates all tests). | `tasks.md`, `task-dependency-graph.md`, `requirement-task-matrix.md` |
+| **`C1-04`** | **Cross-Language Contract Dependencies** | `T12.1` (FastAPI + OpenAPI-to-Zod parity test) now explicitly depends on **both** `T06.1` (`@shipproof/contracts` Zod schemas) and `T06.3` (`apps/api` FastAPI `/api/v1/health` + `/openapi.json`), requiring executable parity verification. | `tasks.md`, `requirement-task-matrix.md` |
+| **`C1-05`** | **Tailwind v4 `@source` Path** | Corrected relative path from `apps/web/src/app/globals.css` to `packages/ui/src/`: **`../../../../packages/ui/src`** (four `..` levels, not three `../../../`). Verified against Tailwind v4 `@source` CSS-relative path docs; added `next build` CSS class-inclusion assertion to `T10.1`. | `tasks.md`, `frontend-architecture-audit.md`, `plan.md` |
+| **`C1-06`** | **Exact Toolchain Reproducibility** | Verified `hatchling==1.33.0` (`MIT`, `>=3.10`) on PyPI (`2026-12-10`). Separated supported ranges from exact candidate pins in `implementation-baseline.md` (`Node 24.22.1`, `pnpm@10.19.0`, `Python 3.13.17`/`3.13.18` via `uv python install 3.13`, `uv 0.12.4`, `hatchling 1.33.0`, `TypeScript ~6.0.3` candidate, `ESLint ^10.16.0` candidate). | `implementation-baseline.md`, `toolchain-baseline.md`, `plan.md` |
+| **`C1-07`** | **Cache Invalidation Coverage** | Expanded `T12.4` to test controlled temporary modifications and restoration for all `9` targets: Python `src/**`, Python `tests/**`, root `pyproject.toml`, member `pyproject.toml`, `uv.lock`, `packages/config-typescript`, `packages/contracts`, tracked `env` (`NEXT_PUBLIC_API_URL`), and toolchain/root config (`turbo.json`). | `tasks.md`, `task-runner-audit.md` |
+| **`C1-08`** | **Repository Completeness Reconciliation** | Reconciled exact inventory counts: **`114`** historical base (`40` GOV + `5` ADR + `12` SPEC-001 + `57` SPEC-002) + **`34`** unique `SPEC-003` required deliverables (`8` core + `4` contracts + `5` arch + `2` testing + `1` traceability + `5` checklists + `3` research + `6` audit; `29` prior to adding the `5` extra audit files) = **`148`** current required documents. Added fixture `test_17` verifying simultaneous removal of a required file and its inventory entry fails governance/completeness gates. | `verify_repo_completeness.py`, `test_repo_completeness.py`, `repository-completeness-audit.md` |

@@ -200,10 +200,11 @@ def check_markdown_files() -> tuple[list[str], list[str], list[str], int]:
     )
     link_re = re.compile(r"\[[^\]]+\]\((\.\.?/[^)#\s]+)(?:#[^)\s]+)?\)")
 
+    excluded_dirs = {".git", ".specify", "node_modules", ".venv", ".next", ".turbo", "dist", "build", "coverage"}
     md_files = [
         p
         for p in ROOT.rglob("*.md")
-        if ".git" not in p.parts and ".specify" not in p.parts
+        if not excluded_dirs.intersection(p.parts)
     ]
     for p in md_files:
         text = p.read_text(encoding="utf-8")

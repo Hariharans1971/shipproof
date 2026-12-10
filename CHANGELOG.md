@@ -4,9 +4,12 @@ All notable changes to ShipProof will be documented in this file following [Keep
 
 ## [Unreleased]
 
-### Verified & Approved for Merge (`SPEC-002` — `docs/002-system-architecture`, Product Owner Ratified `2026-12-09`)
+### In Progress (`SPEC-003` — `chore/003-monorepo-foundation`, Phase E/F Complete; Pending Manual Browser Check & Phase G Approval)
+- Implemented `SPEC-003` Monorepo Foundation (`apps/web`, `apps/api`, `apps/worker`, `packages/{contracts,api-client,ui,config-typescript,config-eslint}`), resolved `setuptools 84.2.1` + `eslint 9.39.5` + `uv`-managed `Python 3.13.15`, generated `pnpm-lock.yaml` & `uv.lock`, and passed `pnpm lint`, `format:check`, `typecheck`, `test`, `build`, `14/14` Pytest (incl. OpenAPI/Zod parity & 16-pt isolation), `9/9` cache invalidation, `pnpm audit`, `pip-audit`, and local HTTP `:8000`/`:3000` + worker smoke checks. *(Live Chrome interactive browser check pending; `v0.1.0` remains unreleased.)*
+
+### Merged (`SPEC-002` — `f700812`, PR #6 into `develop`, Product Owner Ratified `2026-12-09`)
 - Completed `SPEC-002` System Architecture (Phases A, A.1, B, C, C.1, and D): `28` architecture specs (`23` Mermaid diagrams), `25` `SPEC-002-AR-*`, `20` `SPEC-002-AC-*`, `122/122` FR & `16/16` NFR traceability, `67/67` downstream `SPEC-003`–`069` mappings, `16` risks (`ARCH-RISK-001`–`016`), `scripts/verify_spec_002.py`, and controlled fixture tests.
-- Recorded explicit Product Owner ratification (`2026-12-09`) for `DEC-01`–`DEC-14`: `ADR-003` & `ADR-004` `Accepted`; `ADR-001` & `ADR-002` `Accepted (Conditional)`; `ADR-005` `Accepted (Conditional — Production Provider Deferred)`. (`SPEC-002` not yet merged into `develop`; `v0.1.0` remains unreleased.)
+- Recorded explicit Product Owner ratification (`2026-12-09`) for `DEC-01`–`DEC-14`: `ADR-003` & `ADR-004` `Accepted`; `ADR-001` & `ADR-002` `Accepted (Conditional)`; `ADR-005` `Accepted (Conditional — Production Provider Deferred)`, and merged into `develop` at `f700812` (PR #6; `v0.1.0` remains unreleased).
 
 ### Governance & Recovery (`INC-001` — `docs/governance-recovery-closure`)
 - Closed branch governance incident [`INC-001`](./docs/governance/incidents/INC-001-branch-governance-recovery.md): accidental PR #2 merge into `main` (`2348be8`) was non-destructively reverted via PR #4 (`889fdbd`, restoring `main` tree to `2d71f1e`), GitHub default branch set to `develop` (`origin/HEAD` → `refs/remotes/origin/develop`), and owner-reported rulesets (`shipproof-main-protection`, `shipproof-develop-protection`) + pre-`main` release ancestry checks documented. (`v0.1.0` remains unreleased.)

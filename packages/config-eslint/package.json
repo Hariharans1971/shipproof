@@ -1,0 +1,16 @@
+{
+  "name": "@shipproof/config-eslint",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.mjs": "./base.mjs",
+    "./nextjs.mjs": "./nextjs.mjs",
+    "./react-internal.mjs": "./react-internal.mjs"
+  },
+  "dependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "typescript-eslint": "^8.75.0"
+  }
+}

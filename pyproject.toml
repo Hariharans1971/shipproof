@@ -1,0 +1,47 @@
+[tool.uv.workspace]
+members = ["apps/api", "apps/worker"]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.29.0,<0.30",
+  "import-linter>=2.17,<3.0",
+  "mypy>=2.4.1,<3.0",
+  "pip-audit>=2.10.1,<3.0",
+  "pytest>=9.2.0,<10.0",
+  "pytest-asyncio>=1.5.0,<2.0",
+  "ruff>=0.17.6,<0.18",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["apps/api/src", "apps/worker/src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/src", "apps/worker/src", "tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.importlinter]
+root_package = "shipproof_api"
+
+[[tool.importlinter.contracts]]
+name = "Core and adapters do not import domains"
+type = "forbidden"
+source_modules = ["shipproof_api.core", "shipproof_api.adapters"]
+forbidden_modules = ["shipproof_api.domains"]
+
+[[tool.importlinter.contracts]]
+name = "Domains do not import main entrypoint"
+type = "forbidden"
+source_modules = ["shipproof_api.domains"]
+forbidden_modules = ["shipproof_api.main"]

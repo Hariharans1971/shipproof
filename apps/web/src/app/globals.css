@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@source "../../../../packages/ui/src";
+@import "@shipproof/ui/styles.css";
+
+body {
+  background-color: var(--color-sp-bg);
+  color: var(--color-sp-text);
+}
