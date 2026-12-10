@@ -48,7 +48,7 @@ jobs:
           python scripts/test_spec_002_validators.py
           python scripts/test_spec_003_validators.py
           python scripts/test_spec_004_validators.py
-          python scripts/test_spec_005_validators.py
+          python scripts/test_spec_005_validators.py --mode governance
           python scripts/test_repo_completeness.py
 
       - name: Verify Spec Kit integration
@@ -155,6 +155,7 @@ jobs:
           uv sync --locked --all-packages
           command -v pnpm
           uv run --locked pytest tests/test_openapi_zod_parity.py tests/test_python_isolation.py
+          python scripts/test_spec_005_validators.py --mode full
 
   infra-smoke:
     name: infra-smoke

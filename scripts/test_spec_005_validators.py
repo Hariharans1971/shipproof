@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-import json
+import argparse
 import os
 import re
 import shutil
@@ -183,7 +183,23 @@ def test_05_release_source_squash_revert_and_hotfix() -> None:
         assert any("not descended from" in e for e in bad_anc)
 
 
-def test_06_negative_code_format_type_test_secret_contract_fixtures() -> None:
+def test_06_synthetic_secret_fixture() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        secret_repo = Path(td) / "secret_repo"
+        secret_repo.mkdir()
+        (secret_repo / "leak.md").write_text("key=AKIA" + "IOSFODNN7EXAMPLE\n", encoding="utf-8")
+        import verify_governance
+
+        orig_root = verify_governance.ROOT
+        try:
+            verify_governance.ROOT = secret_repo
+            _, _, hits, _ = verify_governance.check_markdown_files()
+            assert hits == ["leak.md"], f"Expected synthetic secret hit, got {hits}"
+        finally:
+            verify_governance.ROOT = orig_root
+
+
+def test_07_runtime_code_format_type_test_contract_fixtures() -> None:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         bad_py = tmp / "bad_sample.py"
@@ -200,22 +216,6 @@ def test_06_negative_code_format_type_test_secret_contract_fixtures() -> None:
         pytest_res = subprocess.run(["uv", "run", "--locked", "pytest", str(fail_test)], cwd=str(ROOT), capture_output=True, text=True)
         assert pytest_res.returncode != 0, "Expected pytest unit-test failure"
 
-        # Synthetic secret fixture detected in markdown
-        secret_repo = tmp / "secret_repo"
-        secret_repo.mkdir()
-        (secret_repo / "leak.md").write_text("key=AKIA" + "IOSFODNN7EXAMPLE\n", encoding="utf-8")
-        _broken, _oversized, secret_hits, _cnt = check_markdown_files.__globals__["ROOT"], None, None, None  # noqa: F841
-        import verify_governance
-
-        orig_root = verify_governance.ROOT
-        try:
-            verify_governance.ROOT = secret_repo
-            _, _, hits, _ = verify_governance.check_markdown_files()
-            assert hits == ["leak.md"], f"Expected synthetic secret hit, got {hits}"
-        finally:
-            verify_governance.ROOT = orig_root
-
-        # Contract mismatch fixture: invalid HealthResponse payload fails Zod schema
         pnpm_cmd = "pnpm.cmd" if os.name == "nt" else "pnpm"
         mismatch = subprocess.run(
             [
@@ -235,10 +235,9 @@ def test_06_negative_code_format_type_test_secret_contract_fixtures() -> None:
         assert mismatch.returncode != 0, "Expected Zod contract mismatch failure"
 
 
-def test_07_import_boundary_and_lockfile_drift_fixtures() -> None:
+def test_08_import_boundary_and_lockfile_drift_fixtures() -> None:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        # Import-boundary violation fixture
         pkg = tmp / "dummy_pkg"
         (pkg / "core").mkdir(parents=True)
         (pkg / "domains").mkdir(parents=True)
@@ -255,37 +254,62 @@ def test_07_import_boundary_and_lockfile_drift_fixtures() -> None:
         env = os.environ.copy()
         env["PYTHONPATH"] = str(tmp)
         il = subprocess.run(
-            [str(ROOT / ".venv/Scripts/lint-imports.exe" if os.name == "nt" else "lint-imports"), "--config", str(cfg)],
-            cwd=str(tmp),
+            ["uv", "run", "--locked", "lint-imports", "--config", str(cfg)],
+            cwd=str(ROOT),
             env=env,
             capture_output=True,
             text=True,
         )
         assert il.returncode != 0, "Expected import-linter boundary violation failure"
 
-        # Lockfile drift fixture
         shutil.copy2(ROOT / "pyproject.toml", tmp / "pyproject.toml")
         shutil.copy2(ROOT / "uv.lock", tmp / "uv.lock")
-        (tmp / "pyproject.toml").write_text(
-            (tmp / "pyproject.toml").read_text(encoding="utf-8") + '\n# drift\n',
-            encoding="utf-8",
-        )
-        # Modify a dependency spec to trigger uv lock --check drift
         pt = tmp / "pyproject.toml"
         pt.write_text(pt.read_text(encoding="utf-8").replace('"ruff>=0.17.6,<0.18"', '"ruff>=99.0.0"'), encoding="utf-8")
         uv_drift = subprocess.run(["uv", "lock", "--check"], cwd=str(tmp), capture_output=True, text=True)
         assert uv_drift.returncode != 0, "Expected uv lock --check drift failure"
 
 
+def test_09_governance_mode_hermetic_without_pnpm() -> None:
+    """Regression: governance mode succeeds even when pnpm is absent from PATH."""
+    git_exe = shutil.which("git")
+    assert git_exe, "git must be available"
+    minimal_path = os.pathsep.join(
+        dict.fromkeys([str(Path(sys.executable).parent), str(Path(git_exe).parent)])
+    )
+    env = os.environ.copy()
+    env["PATH"] = minimal_path
+    res = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/test_spec_005_validators.py"), "--mode", "governance", "--skip-hermetic-self"],
+        cwd=str(ROOT),
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, f"Governance mode failed without pnpm:\n{res.stdout}\n{res.stderr}"
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="SPEC-005 validator and negative fixture tests.")
+    parser.add_argument("--mode", choices=("governance", "full"), default="full")
+    parser.add_argument("--skip-hermetic-self", action="store_true")
+    args = parser.parse_args()
+
     test_01_positive_control()
     test_02_missing_doc_and_dup_fr_and_cycle()
     test_03_invalid_workflow_config_detected()
     test_04_ci_gate_all_8_scenarios()
     test_05_release_source_squash_revert_and_hotfix()
-    test_06_negative_code_format_type_test_secret_contract_fixtures()
-    test_07_import_boundary_and_lockfile_drift_fixtures()
-    print("All SPEC-005 validator and negative fixture tests passed (7/7 suites).")
+    test_06_synthetic_secret_fixture()
+    if not args.skip_hermetic_self:
+        test_09_governance_mode_hermetic_without_pnpm()
+
+    if args.mode == "full":
+        test_07_runtime_code_format_type_test_contract_fixtures()
+        test_08_import_boundary_and_lockfile_drift_fixtures()
+        print("All SPEC-005 validator and negative fixture tests passed (9/9 suites, mode=full).")
+    else:
+        print("All SPEC-005 governance validator and fixture tests passed (7/7 suites, mode=governance).")
     return 0
 
 
