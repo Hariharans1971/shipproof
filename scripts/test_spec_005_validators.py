@@ -4,14 +4,20 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+import urllib.error
 from pathlib import Path
 
+from install_verified_scanner import IntegrityError, install_verified_scanner
 from verify_ci_gate import evaluate_gate
 from verify_governance import check_markdown_files
 from verify_release_source import validate_release_source
@@ -27,7 +33,12 @@ def _copy_spec005_fixture(dst: Path) -> None:
     dst_dir.mkdir(parents=True, exist_ok=True)
     for rel in REQUIRED_SPEC_005_DOCS:
         shutil.copy2(src_dir / rel, dst_dir / rel)
-    for rel in (".github/workflows/ci.yml", ".github/dependabot.yml", ".coderabbit.yaml"):
+    for rel in (
+        ".github/workflows/ci.yml",
+        ".github/dependabot.yml",
+        ".coderabbit.yaml",
+        "scripts/scanner-integrity-manifest.json",
+    ):
         target = dst / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, target)
@@ -289,6 +300,176 @@ def test_09_governance_mode_hermetic_without_pnpm() -> None:
     assert res.returncode == 0, f"Governance mode failed without pnpm:\n{res.stdout}\n{res.stderr}"
 
 
+def _build_tar_gz_bytes(member_name: str, content: bytes) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        info = tarfile.TarInfo(name=member_name)
+        info.size = len(content)
+        tar.addfile(info, io.BytesIO(content))
+    return buf.getvalue()
+
+
+def test_10_scanner_integrity_verification_fixtures() -> None:
+    """Controlled positive and negative fixtures for scanner SHA-256 integrity verification."""
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        tar_bytes = _build_tar_gz_bytes("actionlint", b"#!/bin/sh\necho ok\n")
+        tar_sha = hashlib.sha256(tar_bytes).hexdigest()
+        raw_bytes = b"#!/bin/sh\necho osv\n"
+        raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+
+        manifest = tmp / "manifest.json"
+        dest = tmp / "bin"
+
+        def _write_manifest(sha_tar: str, sha_raw: str) -> None:
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "schema_version": 1,
+                        "scanners": {
+                            "actionlint": {
+                                "url": "https://example.invalid/actionlint.tar.gz",
+                                "sha256": sha_tar,
+                                "archive_type": "tar.gz",
+                                "binary_name": "actionlint",
+                                "platform": "linux_amd64",
+                                "asset": "actionlint.tar.gz",
+                            },
+                            "osv-scanner": {
+                                "url": "https://example.invalid/osv-scanner",
+                                "sha256": sha_raw,
+                                "archive_type": "raw",
+                                "binary_name": "osv-scanner",
+                                "platform": "linux_amd64",
+                                "asset": "osv-scanner",
+                            },
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+        # 1. Valid checksum succeeds (tar.gz and raw)
+        _write_manifest(tar_sha, raw_sha)
+        installed_tar = install_verified_scanner(
+            "actionlint",
+            dest,
+            manifest,
+            host_platform=("Linux", "x86_64"),
+            downloader=lambda _u, p: p.write_bytes(tar_bytes),
+        )
+        assert installed_tar.is_file() and installed_tar.read_bytes() == b"#!/bin/sh\necho ok\n"
+
+        installed_raw = install_verified_scanner(
+            "osv-scanner",
+            dest,
+            manifest,
+            host_platform=("Linux", "x86_64"),
+            downloader=lambda _u, p: p.write_bytes(raw_bytes),
+        )
+        assert installed_raw.is_file() and installed_raw.read_bytes() == raw_bytes
+
+        # 2. Modified artifact fails and unverified artifact is never installed/executed
+        executed = False
+
+        def _run_if_verified(payload: bytes) -> None:
+            nonlocal executed
+            install_verified_scanner(
+                "actionlint",
+                dest,
+                manifest,
+                host_platform=("Linux", "x86_64"),
+                downloader=lambda _u, p: p.write_bytes(payload),
+            )
+            executed = True
+
+        try:
+            _run_if_verified(tar_bytes[:-1] + bytes([tar_bytes[-1] ^ 0xFF]))
+            raise AssertionError("Expected IntegrityError for modified artifact")
+        except IntegrityError as exc:
+            assert "SHA-256 mismatch" in str(exc)
+        assert not executed, "Unverified artifact must never be executed"
+        assert not (dest / "actionlint").exists(), "Modified artifact must not remain in dest"
+
+        # 3. Incorrect checksum fails
+        _write_manifest("0" * 64, raw_sha)
+        try:
+            install_verified_scanner(
+                "actionlint",
+                dest,
+                manifest,
+                host_platform=("Linux", "x86_64"),
+                downloader=lambda _u, p: p.write_bytes(tar_bytes),
+            )
+            raise AssertionError("Expected IntegrityError for incorrect checksum")
+        except IntegrityError as exc:
+            assert "SHA-256 mismatch" in str(exc)
+        assert not (dest / "actionlint").exists()
+
+        # 4. Missing checksum fails
+        _write_manifest("", raw_sha)
+        try:
+            install_verified_scanner(
+                "actionlint",
+                dest,
+                manifest,
+                host_platform=("Linux", "x86_64"),
+                downloader=lambda _u, p: p.write_bytes(tar_bytes),
+            )
+            raise AssertionError("Expected IntegrityError for missing checksum")
+        except IntegrityError as exc:
+            assert "Missing required manifest field" in str(exc)
+        assert not (dest / "actionlint").exists()
+
+        # 5. Failed download fails
+        _write_manifest(tar_sha, raw_sha)
+
+        def _failing_dl(_u: str, _p: Path) -> None:
+            raise urllib.error.URLError("simulated 404")
+
+        try:
+            install_verified_scanner(
+                "actionlint",
+                dest,
+                manifest,
+                host_platform=("Linux", "x86_64"),
+                downloader=_failing_dl,
+            )
+            raise AssertionError("Expected IntegrityError for failed download")
+        except IntegrityError as exc:
+            assert "Failed to download" in str(exc)
+        assert not (dest / "actionlint").exists()
+
+        # 6. Unsupported platform fails closed
+        try:
+            install_verified_scanner(
+                "actionlint",
+                dest,
+                manifest,
+                host_platform=("Windows", "AMD64"),
+                downloader=lambda _u, p: p.write_bytes(tar_bytes),
+            )
+            raise AssertionError("Expected IntegrityError for unsupported platform")
+        except IntegrityError as exc:
+            assert "Unsupported host platform" in str(exc)
+
+        # 7. Mandatory security job failure propagates to ci-gate
+        gate_errs = evaluate_gate(
+            {
+                "governance": "success",
+                "quality-and-tests": "success",
+                "contracts-parity": "success",
+                "infra-smoke": "success",
+                "security": "failure",
+                "windows-compat": "success",
+                "release-source-gate": "skipped",
+            },
+            "pull_request",
+            "develop",
+        )
+        assert any("security" in e for e in gate_errs)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="SPEC-005 validator and negative fixture tests.")
     parser.add_argument("--mode", choices=("governance", "full"), default="full")
@@ -303,13 +484,14 @@ def main() -> int:
     test_06_synthetic_secret_fixture()
     if not args.skip_hermetic_self:
         test_09_governance_mode_hermetic_without_pnpm()
+    test_10_scanner_integrity_verification_fixtures()
 
     if args.mode == "full":
         test_07_runtime_code_format_type_test_contract_fixtures()
         test_08_import_boundary_and_lockfile_drift_fixtures()
-        print("All SPEC-005 validator and negative fixture tests passed (9/9 suites, mode=full).")
+        print("All SPEC-005 validator and negative fixture tests passed (10/10 suites, mode=full).")
     else:
-        print("All SPEC-005 governance validator and fixture tests passed (7/7 suites, mode=governance).")
+        print("All SPEC-005 governance validator and fixture tests passed (8/8 suites, mode=governance).")
     return 0
 
 

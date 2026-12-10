@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -73,6 +74,26 @@ def validate_workflow_file(root: Path) -> list[str]:
         errors.append("Missing .github/dependabot.yml")
     if not (root / ".coderabbit.yaml").is_file():
         errors.append("Missing .coderabbit.yaml")
+
+    if "curl " in text or "wget " in text:
+        errors.append("Direct curl/wget binary downloads are disallowed in ci.yml; use install_verified_scanner.py")
+
+    manifest_path = root / "scripts/scanner-integrity-manifest.json"
+    if not manifest_path.is_file():
+        errors.append("Missing scripts/scanner-integrity-manifest.json")
+    else:
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            scanners = manifest.get("scanners", {})
+            sha_re = re.compile(r"^[0-9a-f]{64}$")
+            for tool in ("actionlint", "gitleaks", "osv-scanner"):
+                entry = scanners.get(tool)
+                if not isinstance(entry, dict) or not sha_re.match(str(entry.get("sha256", ""))):
+                    errors.append(f"Scanner {tool!r} missing valid 64-char sha256 in scanner-integrity-manifest.json")
+                if f"--tool {tool}" not in text:
+                    errors.append(f"ci.yml must install {tool!r} via install_verified_scanner.py")
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in scanner-integrity-manifest.json: {exc}")
     return errors
 
 
