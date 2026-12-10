@@ -4,8 +4,11 @@ All notable changes to ShipProof will be documented in this file following [Keep
 
 ## [Unreleased]
 
-### In Progress (`SPEC-004` — `chore/004-local-infrastructure`)
-- Local Docker infrastructure (`compose.yaml`) for PostgreSQL, Valkey, and SeaweedFS (S3-compatible private object storage), plus Linux clean-install reproducibility verification.
+### In Progress (`SPEC-005` — `chore/005-ci-quality-gates`, Phases D–F Local Verification Complete)
+- Implemented `.github/workflows/ci.yml` (SHA-pinned actions, `governance`, `quality-and-tests`, `contracts-parity`, `infra-smoke`, `security`, `windows-compat`, `release-source-gate`, `ci-gate`), `.github/dependabot.yml`, manual-only `.coderabbit.yaml`, `scripts/verify_ci_gate.py`, `scripts/verify_release_source.py`, `scripts/verify_spec_005.py`, `scripts/test_spec_005_validators.py`, and registry digest-pinned `compose.yaml` (`8/9` tasks complete; hosted GitHub CI run pending Phase G push).
+
+### Merged (`SPEC-004` — `0acd6e4`, PR #8 into `develop`, feature commit `a212d3d`)
+- Completed and merged `SPEC-004` Local Docker Infrastructure (`compose.yaml` for `postgres:17-alpine` on `127.0.0.1:15432->5432`, `valkey/valkey:8-alpine` on `127.0.0.1:6379`, `chrislusf/seaweedfs:4.57` on `127.0.0.1:8333` with `s3config.json`), `verify_infra_smoke.py`, `verify_linux_repro.sh` (`node:24-slim` + `uv:python3.13-bookworm-slim`), `verify_spec_004.py`, `BOUNDED_ITERATION_WORKFLOW.md`, and `AI_TOOLING_EVALUATION.md` (`7/7` tasks, `7/7` ACs; Windows vs. Linux patch differences and Python-only `13` vs. `14` Pytest scope preserved for `SPEC-005`).
 
 ### Merged (`SPEC-003` — `4886b31`, PR #7 into `develop`)
 - Completed and merged `SPEC-003` Monorepo Foundation (`apps/web`, `apps/api`, `apps/worker`, `packages/{contracts,api-client,ui,config-typescript,config-eslint}`), `setuptools 84.2.1` + `eslint 9.39.5` + `uv`-managed `Python 3.13.15`, `pnpm-lock.yaml` & `uv.lock`, `33/33` tasks and `20/20` ACs (`v0.1.0` remains unreleased; human-supplied browser recovery recorded, noting exact `Retry Connection` click interaction was not separately confirmed).

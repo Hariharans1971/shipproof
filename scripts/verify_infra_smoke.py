@@ -230,7 +230,17 @@ def verify_seaweedfs(env: dict[str, str]) -> None:
     _run(["docker", "compose", "restart", "seaweedfs"])
     _wait_healthy("seaweedfs")
 
-    st, data2 = _sigv4_request("GET", endpoint, f"/{bucket}/{obj_key}", ak, sk, region)
+    last_exc: Exception | None = None
+    st, data2 = 0, b""
+    for _ in range(10):
+        try:
+            st, data2 = _sigv4_request("GET", endpoint, f"/{bucket}/{obj_key}", ak, sk, region)
+            break
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(1)
+    else:
+        raise RuntimeError(f"SeaweedFS S3 not reachable after restart: {last_exc}") from last_exc
     assert st == 200 and hashlib.sha256(data2).hexdigest() == expected_sha, f"Restart persistence mismatch ({st})"
 
     st, _ = _sigv4_request("DELETE", endpoint, f"/{bucket}/{obj_key}", ak, sk, region)
