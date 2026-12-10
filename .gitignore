@@ -18,6 +18,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.import_linter_cache/
 *.egg-info/
 
 # Node, pnpm & Turborepo
@@ -29,6 +30,7 @@ dist/
 build/
 out/
 coverage/
+*.tsbuildinfo
 
 # Local Infrastructure Volumes (Postgres, Valkey/Redis, SeaweedFS/RustFS)
 /data/

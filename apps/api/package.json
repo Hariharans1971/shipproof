@@ -1,0 +1,13 @@
+{
+  "name": "shipproof-api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "uv run --locked uvicorn shipproof_api.main:app --host 127.0.0.1 --port 8000 --reload",
+    "build": "uv lock --check",
+    "lint": "uv run --locked ruff check src",
+    "format:check": "uv run --locked ruff format --check src",
+    "typecheck": "uv run --locked mypy --config-file pyproject.toml src",
+    "test": "uv run --locked pytest src"
+  }
+}

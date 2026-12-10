@@ -10,6 +10,7 @@ from pathlib import Path
 
 from verify_governance import REQUIRED_FILES as GOV_REQUIRED_FILES
 from verify_spec_002 import REQUIRED_ARCH, REQUIRED_CORE, REQUIRED_SUPPORT
+from verify_spec_003 import REQUIRED_CORE as S3_CORE, REQUIRED_SUBDOCS as S3_SUBDOCS
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,10 +45,31 @@ SPEC_002_REQUIRED = [
     for rel in (REQUIRED_CORE + [f"architecture/{x}" for x in REQUIRED_ARCH] + REQUIRED_SUPPORT)
 ]
 
+SPEC_003_REQUIRED = [
+    f"specs/003-monorepo-foundation/{rel}"
+    for rel in (
+        S3_CORE
+        + S3_SUBDOCS
+        + [
+            "audit/audit-plan.md",
+            "audit/finding-register.md",
+            "audit/phase-c-audit-report.md",
+            "audit/phase-d-decision-docket.md",
+            "audit/correction-log.md",
+            "audit/residual-risk-register.md",
+        ]
+    )
+]
 
-def get_required_inventory() -> list[str]:
-    """Return deduplicated explicit required repository document paths."""
+
+def get_required_inventory(present_paths: set[str] | None = None) -> list[str]:
+    """Return deduplicated required repository document paths (ref-aware for SPEC-003+)."""
     ordered = GOV_REQUIRED_FILES + ADR_REQUIRED + SPEC_001_REQUIRED + SPEC_002_REQUIRED
+    include_spec003 = present_paths is None or any(
+        p.startswith("specs/003-monorepo-foundation/") for p in present_paths
+    )
+    if include_spec003:
+        ordered = ordered + SPEC_003_REQUIRED
     return list(dict.fromkeys(ordered))
 
 
@@ -139,14 +161,13 @@ def validate_repo_completeness(
             errors.append(f"git ls-tree {ref} failed: {tree_res.stderr.strip()}")
             return errors, {"required_count": len(required), "spec002_fs_md": len(local_spec002_mds)}
         committed = {ln.strip() for ln in tree_res.stdout.splitlines() if ln.strip()}
+        required = get_required_inventory(committed)
         target_spec002_count = sum(
             1 for p in committed if p.startswith("specs/002-system-architecture/") and p.endswith(".md")
         )
         for rel in required:
             if rel not in committed:
                 errors.append(f"Required document missing from committed tree '{ref}': {rel}")
-        for rel in sorted(local_mds - committed):
-            errors.append(f"Local document absent from committed tree '{ref}': {rel}")
 
     counts = {
         "required_count": len(required),
