@@ -4,8 +4,11 @@ All notable changes to ShipProof will be documented in this file following [Keep
 
 ## [Unreleased]
 
-### In Progress (`SPEC-003` — `chore/003-monorepo-foundation`, Phase E/F Complete; Pending Manual Browser Check & Phase G Approval)
-- Implemented `SPEC-003` Monorepo Foundation (`apps/web`, `apps/api`, `apps/worker`, `packages/{contracts,api-client,ui,config-typescript,config-eslint}`), resolved `setuptools 84.2.1` + `eslint 9.39.5` + `uv`-managed `Python 3.13.15`, generated `pnpm-lock.yaml` & `uv.lock`, and passed `pnpm lint`, `format:check`, `typecheck`, `test`, `build`, `14/14` Pytest (incl. OpenAPI/Zod parity & 16-pt isolation), `9/9` cache invalidation, `pnpm audit`, `pip-audit`, and local HTTP `:8000`/`:3000` + worker smoke checks. *(Live Chrome interactive browser check pending; `v0.1.0` remains unreleased.)*
+### In Progress (`SPEC-004` — `chore/004-local-infrastructure`)
+- Local Docker infrastructure (`compose.yaml`) for PostgreSQL, Valkey, and SeaweedFS (S3-compatible private object storage), plus Linux clean-install reproducibility verification.
+
+### Merged (`SPEC-003` — `4886b31`, PR #7 into `develop`)
+- Completed and merged `SPEC-003` Monorepo Foundation (`apps/web`, `apps/api`, `apps/worker`, `packages/{contracts,api-client,ui,config-typescript,config-eslint}`), `setuptools 84.2.1` + `eslint 9.39.5` + `uv`-managed `Python 3.13.15`, `pnpm-lock.yaml` & `uv.lock`, `33/33` tasks and `20/20` ACs (`v0.1.0` remains unreleased; human-supplied browser recovery recorded, noting exact `Retry Connection` click interaction was not separately confirmed).
 
 ### Merged (`SPEC-002` — `f700812`, PR #6 into `develop`, Product Owner Ratified `2026-12-09`)
 - Completed `SPEC-002` System Architecture (Phases A, A.1, B, C, C.1, and D): `28` architecture specs (`23` Mermaid diagrams), `25` `SPEC-002-AR-*`, `20` `SPEC-002-AC-*`, `122/122` FR & `16/16` NFR traceability, `67/67` downstream `SPEC-003`–`069` mappings, `16` risks (`ARCH-RISK-001`–`016`), `scripts/verify_spec_002.py`, and controlled fixture tests.

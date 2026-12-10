@@ -11,7 +11,13 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "infra:up": "docker compose up -d --wait",
+    "infra:stop": "docker compose stop",
+    "infra:down": "docker compose down",
+    "infra:ps": "docker compose ps",
+    "infra:logs": "docker compose logs -f --tail=100",
+    "infra:smoke": "python scripts/verify_infra_smoke.py"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

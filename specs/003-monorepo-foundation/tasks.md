@@ -293,7 +293,7 @@
 
 ## T16 — Final Review and Git Integration Preparation
 
-- [ ] **T16.1: Final Code & Constitution Review + Phase G Approval Request**
+- [x] **T16.1: Final Code & Constitution Review + Phase G Approval Request**
   - **Reqs:** All `SPEC-003-FR-*`, `SPEC-003-NFR-*`, `SPEC-003-AC-*` | **Deps:** `T15.1` | **Parallel:** No
   - **Files:** `PROJECT_STATUS.md`, `docs/releases/SPECIFICATION_REGISTER.md`
   - **Instructions:** Review full diff against `AGENTS.md` and `.github/PULL_REQUEST_TEMPLATE.md`, verify `git --no-pager diff --check`, and request explicit human approval before committing, pushing, or merging into `develop`.

@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "shipproof-local-dev",
+      "credentials": [
+        {
+          "accessKey": "shipproof_local_s3_access",
+          "secretKey": "shipproof_local_s3_secret"
+        }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

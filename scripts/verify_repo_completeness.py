@@ -62,6 +62,21 @@ SPEC_003_REQUIRED = [
 ]
 
 
+SPEC_004_REQUIRED = [
+    f"specs/004-local-infrastructure/{name}"
+    for name in (
+        "spec.md",
+        "research.md",
+        "plan.md",
+        "tasks.md",
+        "decisions.md",
+        "acceptance-criteria.md",
+        "verification.md",
+        "quickstart.md",
+    )
+]
+
+
 def get_required_inventory(present_paths: set[str] | None = None) -> list[str]:
     """Return deduplicated required repository document paths (ref-aware for SPEC-003+)."""
     ordered = GOV_REQUIRED_FILES + ADR_REQUIRED + SPEC_001_REQUIRED + SPEC_002_REQUIRED
@@ -70,6 +85,11 @@ def get_required_inventory(present_paths: set[str] | None = None) -> list[str]:
     )
     if include_spec003:
         ordered = ordered + SPEC_003_REQUIRED
+    include_spec004 = present_paths is None or any(
+        p.startswith("specs/004-local-infrastructure/") for p in present_paths
+    )
+    if include_spec004:
+        ordered = ordered + SPEC_004_REQUIRED
     return list(dict.fromkeys(ordered))
 
 

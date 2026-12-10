@@ -201,7 +201,11 @@ def validate_spec_003(root: Path = ROOT) -> tuple[list[str], dict[str, int]]:
         errors.append("Missing Phase D ratification header in decisions.md")
 
     reg_text = (root / "docs/releases/SPECIFICATION_REGISTER.md").read_text(encoding="utf-8")
-    if re.search(r"^\|\s*`SPEC-003`\s*\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|\s*`?(?:Implemented|Merged|Released)`?\s*\|", reg_text, re.M):
+    if pending_tasks and re.search(
+        r"^\|\s*`SPEC-003`\s*\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|[^|\n]+\|\s*`?(?:Implemented|Merged|Released)`?(?:\s*\([^|\n]*\))?\s*\|",
+        reg_text,
+        re.M,
+    ):
         errors.append("Premature SPEC-003 completion status in SPECIFICATION_REGISTER.md")
 
     ver_text = (spec3 / "verification.md").read_text(encoding="utf-8") if (spec3 / "verification.md").is_file() else ""

@@ -175,9 +175,9 @@ def test_09_staged_spec_doc_missing_from_index() -> None:
     with tempfile.TemporaryDirectory() as td:
         repo = Path(td)
         _init_complete_fixture_repo(repo)
-        draft = repo / "specs/004-local-infrastructure/spec.md"
+        draft = repo / "specs/005-ci-quality-gates/spec.md"
         draft.parent.mkdir(parents=True, exist_ok=True)
-        draft.write_text("# SPEC-004 Draft\n", encoding="utf-8")
+        draft.write_text("# SPEC-005 Draft\n", encoding="utf-8")
 
         res_staged = _run_cli(repo, "staged")
         assert res_staged.returncode == 1, res_staged.stdout
