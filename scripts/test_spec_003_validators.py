@@ -208,8 +208,8 @@ def test_17_reports_accurate_task_counts() -> None:
         assert not errors, errors
         assert counts["tasks_total"] == 33, counts
         assert counts["tasks_completed"] + counts["tasks_pending"] == counts["tasks_total"], counts
-        assert counts["tasks_completed"] == 32, counts
-        assert counts["tasks_pending"] == 1, counts
+        assert counts["tasks_completed"] == 33, counts
+        assert counts["tasks_pending"] == 0, counts
 
 
 def test_18_detects_changed_pending_task_count() -> None:
@@ -217,12 +217,12 @@ def test_18_detects_changed_pending_task_count() -> None:
         tmp = Path(td)
         _copy_repo_to_temp(tmp)
         p = tmp / "specs/003-monorepo-foundation/tasks.md"
-        p.write_text(p.read_text(encoding="utf-8").replace("- [ ] **T16.1:", "- [x] **T16.1:", 1), encoding="utf-8")
+        p.write_text(p.read_text(encoding="utf-8").replace("- [x] **T16.1:", "- [ ] **T16.1:", 1), encoding="utf-8")
         errors, counts = validate_spec_003(tmp)
-        assert not errors, errors
+        assert any("Premature SPEC-003 completion status" in e for e in errors), errors
         assert counts["tasks_total"] == 33, counts
-        assert counts["tasks_completed"] == 33, counts
-        assert counts["tasks_pending"] == 0, counts
+        assert counts["tasks_completed"] == 32, counts
+        assert counts["tasks_pending"] == 1, counts
 
 
 def main() -> int:

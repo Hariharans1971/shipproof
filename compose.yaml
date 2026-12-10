@@ -1,0 +1,81 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: shipproof-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shipproof}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shipproof_local_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-shipproof}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - shipproof_pgdata:/var/lib/postgresql/data
+    networks:
+      - shipproof-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: shipproof-valkey
+    restart: unless-stopped
+    environment:
+      VALKEY_PASSWORD: ${VALKEY_PASSWORD:-shipproof_valkey_local_pw}
+    command:
+      - /bin/sh
+      - -c
+      - exec valkey-server --appendonly yes --requirepass "$$VALKEY_PASSWORD"
+    ports:
+      - "127.0.0.1:${VALKEY_PORT:-6379}:6379"
+    volumes:
+      - shipproof_valkeydata:/data
+    networks:
+      - shipproof-internal
+    healthcheck:
+      test: ["CMD-SHELL", 'valkey-cli -a "$$VALKEY_PASSWORD" ping | grep -q PONG']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.57
+    container_name: shipproof-seaweedfs
+    restart: unless-stopped
+    command:
+      - mini
+      - -dir=/data
+      - -s3
+      - -s3.config=/etc/seaweedfs/s3config.json
+    ports:
+      - "127.0.0.1:${S3_PORT:-8333}:8333"
+    volumes:
+      - shipproof_seaweeddata:/data
+      - ./infra/seaweedfs/s3config.json:/etc/seaweedfs/s3config.json:ro
+    networks:
+      - shipproof-internal
+    healthcheck:
+      test:
+        ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+networks:
+  shipproof-internal:
+    name: shipproof-internal
+    driver: bridge
+
+volumes:
+  shipproof_pgdata:
+    name: shipproof_pgdata
+  shipproof_valkeydata:
+    name: shipproof_valkeydata
+  shipproof_seaweeddata:
+    name: shipproof_seaweeddata
