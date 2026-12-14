@@ -17,7 +17,7 @@
     "react": "^19.3.1"
   },
   "dependencies": {
-    "lucide-react": "^1.89.0"
+    "lucide-react": "^1.90.0"
   },
   "devDependencies": {
     "@shipproof/config-eslint": "workspace:*",
@@ -26,11 +26,11 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^9.39.5",
-    "jsdom": "^31.0.1",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "~6.0.3",
+    "typescript": "~7.0.2",
     "vitest": "^5.1.2"
   }
 }
