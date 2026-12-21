@@ -15,7 +15,7 @@
     "@shipproof/api-client": "workspace:*",
     "@shipproof/contracts": "workspace:*",
     "@shipproof/ui": "workspace:*",
-    "next": "^16.5.1",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
@@ -25,14 +25,14 @@
     "@shipproof/config-typescript": "workspace:*",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "eslint": "^9.39.5",
-    "jsdom": "^31.0.1",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.2",
     "vitest": "^5.1.2"
   }
 }

@@ -18,9 +18,9 @@
   "devDependencies": {
     "@shipproof/config-eslint": "workspace:*",
     "@shipproof/config-typescript": "workspace:*",
-    "@types/node": "^24.0.0",
-    "eslint": "^9.39.5",
-    "typescript": "~6.0.3",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "typescript": "~7.1.2",
     "vitest": "^5.1.2"
   }
 }
